@@ -3,7 +3,8 @@
 // bending a joint moves what it should and nothing else. Run with: npm test
 // usage: node tools/check-model.ts <full geometry json> <guide geometry json> (both dumped by axolotl-top-04.mjs)
 import { readFileSync } from 'node:fs';
-import { buildAxolotl, bendSpine, spineTurn, stationAt, REST, SPINE_JOINTS, SPINE_ANCHOR, SHOULDER_AT, type Pose } from '../dist/model.js';
+import { MOVES, addToPose } from '../dist/moves.js';
+import { buildAxolotl, bendSpine, spineBends, spineTurn, stationAt, isTailJoint, REST, SPINE_JOINTS, SPINE_ANCHOR, SHOULDER_AT, HAND_RANGE, type Pose } from '../dist/model.js';
 
 type Pt = [number, number];
 const [fullFile, guideFile] = process.argv.slice(2);
@@ -92,5 +93,43 @@ const lifted = posed({ gills: { spread: 0, lift: 20, curl: 0 } }), fanned = pose
 check('gills lifted +20: px the lowest-rising frond tip is short of rising', Math.max(0, ...a.gills.map((_, k) => 1 - (tipOf(lifted, k)[2] - tipOf(a, k)[2]))), 0);
 const gillStation = stationAt(a.arc, 0.176);
 check('gills spread +20: px the least-fanned frond tip is short of moving outward', Math.max(0, ...a.gills.map((g, k) => 1 - g.side * leftOf(gillStation, tipOf(a, k), tipOf(fanned, k)))), 0);
-console.log(fails ? `${fails} FAILED` : 'all passed: the model seen from above is the still picture');
+// tail: curl takes every tail joint to its limit and no joint past it, lift raises the tip and keeps the tail's length
+const curled = spineBends({ ...REST, tail: { curl: 100, lift: 0 } });
+check('tail curled 100: how far any tail joint is from its limit, or any other joint from 0', Math.max(...SPINE_JOINTS.map((j, k) => isTailJoint(j) ? Math.abs(curled[k] - j.limit) : Math.abs(curled[k]))), 0, 'degrees');
+const overCurled = spineBends({ ...REST, spine: SPINE_JOINTS.map(j => j.limit), tail: { curl: 100, lift: 0 } });
+check('tail curled on top of joints already at their limits: how far any joint is past its limit', Math.max(...SPINE_JOINTS.map((j, k) => Math.max(0, Math.abs(overCurled[k]) - j.limit))), 0, 'degrees');
+const raised = posed({ tail: { curl: 0, lift: 40 } }), tailStart = stationAt(a.arc, 0.55);
+const length3 = raised.spine.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - raised.spine[i][0], p[1] - raised.spine[i][1], raised.axisZ[i + 1] - raised.axisZ[i]), 0);
+check('tail lifted 40: change in her length', Math.abs(length3 - a.L), 0.001);
+check('tail lifted +40: px her tail tip is short of rising', Math.max(0, 1 - raised.axisZ[tip]), 0);
+check('tail lifted 40: largest move ahead of the tail', Math.max(...raised.spine.slice(0, tailStart).map((p, i) => d2(p, a.spine[i]) + Math.abs(raised.axisZ[i]))), 0);
+check('tail lifted 40: px her tail fails to look shorter from above', Math.max(0, 1 - (lengthOf(a.spine) - lengthOf(raised.spine))), 0);
+// fingers and toes: straight at rest, a curl arches a digit without stretching it, spread opens the fan
+const d3 = (p: readonly number[], q: readonly number[]): number => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+const hands = (spread: number, curl: number): Pose['hands'] => REST.hands.map((hand, k) => k === 0 ? { spread, curls: a.legs[0].digits.map(() => curl) } : hand);
+const restHand = a.legs[0], arched = posed({ hands: hands(0, 50) }).legs[0], pointed = posed({ hands: hands(0, -30) }).legs[0], fanned2 = posed({ hands: hands(30, 0) }).legs[0];
+check('at rest: how far any knuckle is from the straight line of its digit', Math.max(...a.legs.flatMap(leg => leg.digits.map(d => d3(leg.end, d.knuckle) + d3(d.knuckle, d.tip) - d3(leg.end, d.tip)))), 0.000001);
+for (const [name, hand] of [['curled 50', arched], ['straightened 30', pointed]] as const) {
+  check(`digits ${name}: change in the length of any piece of a digit`, Math.max(...hand.digits.flatMap((d, k) => [Math.abs(d3(hand.end, d.knuckle) - d3(restHand.end, restHand.digits[k].knuckle)), Math.abs(d3(d.knuckle, d.tip) - d3(restHand.digits[k].knuckle, restHand.digits[k].tip))])), 0.001);
+}
+check('digits curled +50: px any knuckle is short of rising', Math.max(0, ...arched.digits.map((d, k) => 1 - (d.knuckle[2] - restHand.digits[k].knuckle[2]))), 0);
+check('digits curled 50: how far any tip left the ground', Math.max(...arched.digits.map((d, k) => Math.abs(d.tip[2] - restHand.digits[k].tip[2]))), 0.000001);
+check('digits straightened 30: px any tip is short of lifting', Math.max(0, ...pointed.digits.map((d, k) => 1 - (d.tip[2] - restHand.digits[k].tip[2]))), 0);
+check('hand spread +30: px the outer tips are short of moving apart', Math.max(0, 1 - (d2(fanned2.tips[0], fanned2.tips[fanned2.tips.length - 1]) - d2(restHand.tips[0], restHand.tips[restHand.tips.length - 1]))), 0);
+// looping moves: each is a pure function of time, checked over ten seconds in steps of a fiftieth of a second
+const times = Array.from({ length: 500 }, (_, k) => k / 50), move = (name: string) => MOVES.find(m => m.name === name) ?? MOVES[0];
+const swings = SPINE_JOINTS.map((_, j) => Math.max(...times.map(time => Math.abs(move('swish').at(time).spine?.[j] ?? 0))));
+const tailSwings = swings.filter((_, j) => isTailJoint(SPINE_JOINTS[j]));
+check('swish: largest swing of any joint that is not in her tail', Math.max(...swings.filter((_, j) => !isTailJoint(SPINE_JOINTS[j]))), 0, 'degrees');
+check('swish: tail joints that swing less than the joint before them', tailSwings.filter((swing, k) => k > 0 && swing <= tailSwings[k - 1]).length, 0, 'joints');
+check('swish: how far any tail joint goes past its limit', Math.max(...SPINE_JOINTS.map((joint, j) => Math.max(0, swings[j] - joint.limit))), 0, 'degrees');
+const curlsSeen = times.flatMap(time => (move('wiggle').at(time).hands ?? []).flatMap(hand => hand.curls));
+check('wiggle: how far any digit curl goes outside the range the sliders allow', Math.max(0, HAND_RANGE.curl[0] - Math.min(...curlsSeen), Math.max(...curlsSeen) - HAND_RANGE.curl[1]), 0, 'degrees');
+const flicks = times.map(time => move('flick').at(time).gills?.curl ?? 0);
+check('flick: degrees the strongest flick is short of 25', Math.max(0, 25 - Math.max(...flicks)), 0, 'degrees');
+check('flick: moments when the gills curl forwards instead of back', flicks.filter(curl => curl < 0).length, 0, 'moments');
+const swishNow = move('swish').at(1.3), added = addToPose({ ...REST, spine: SPINE_JOINTS.map(() => 2) }, swishNow);
+check('adding a move to a pose: error in any spine joint', Math.max(...added.spine.map((bend, j) => Math.abs(bend - 2 - (swishNow.spine?.[j] ?? 0)))), 0.000001, 'degrees');
+check('adding a move to a pose: change to the parts the move leaves out', Math.abs(added.tail.curl) + Math.abs(added.gills.curl) + added.legs.reduce((sum, leg) => sum + Math.abs(leg.shoulder) + Math.abs(leg.elbow), 0), 0, 'degrees');
+console.log(fails ? `${fails} FAILED` : 'all passed: at rest she is the still picture, and her skeleton and moves behave');
 process.exit(fails ? 1 : 0);

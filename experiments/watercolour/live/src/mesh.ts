@@ -44,7 +44,8 @@ export function buildMesh(a: Axolotl): Mesh {
     const first = count(), zc = (a.top[i] + a.bottom[i]) / 2, hh = (a.top[i] - a.bottom[i]) / 2, hw = a.halfWidth[i];
     for (let j = 0; j <= AROUND; j++) {
       const th = 2 * Math.PI * j / AROUND, pu = pw(Math.cos(th)), pv = pw(Math.sin(th)), lat = hw * pu;
-      push([a.spine[i][0] + a.normal[i][0] * lat, a.spine[i][1] + a.normal[i][1] * lat, zc + hh * pv], sOf(i), pu, pv, PART.body, lat);
+      const h = zc + hh * pv, up = a.up[i]; // h: height from the body's axis, along the body's own up direction (tipped where the tail is lifted)
+      push([a.spine[i][0] + a.normal[i][0] * lat + up[0] * h, a.spine[i][1] + a.normal[i][1] * lat + up[1] * h, a.axisZ[i] + up[2] * h], sOf(i), pu, pv, PART.body, lat);
     }
     if (prev >= 0) for (let j = 0; j < AROUND; j++) quad(prev + j, prev + j + 1, first + j + 1, first + j);
     prev = first;
@@ -59,7 +60,8 @@ export function buildMesh(a: Axolotl): Mesh {
       const s = sOf(i); if (s < from) continue;
       const base = Math.min(finBaseHalfWidth(s), a.halfWidth[i] * 0.9), z0 = surface[i] - sign * 1.5, tall = Math.max(height[i], 1.5 * Math.min(1, (s - from) / 0.04)) + 1.5;
       const p = a.spine[i], nn = a.normal[i], first = count();
-      const at = (side: number, h: number): void => { const w = side * base * finThinning(h); push([p[0] + nn[0] * w, p[1] + nn[1] * w, z0 + sign * tall * h], s, w / Math.max(1, a.halfWidth[i]), sign * (1 + h), PART.fin, w); };
+      const up = a.up[i];
+      const at = (side: number, h: number): void => { const w = side * base * finThinning(h), high = z0 + sign * tall * h; push([p[0] + nn[0] * w + up[0] * high, p[1] + nn[1] * w + up[1] * high, a.axisZ[i] + up[2] * high], s, w / Math.max(1, a.halfWidth[i]), sign * (1 + h), PART.fin, w); };
       for (const h of FIN_ROWS) at(-1, h);
       at(0, 1);
       for (const h of [...FIN_ROWS].reverse()) at(1, h);
@@ -96,7 +98,10 @@ export function buildMesh(a: Axolotl): Mesh {
     ball(leg.joint, r * 0.84, PART.leg, 0.35);            // the joint
     tube(leg.joint, leg.end, r * 0.84, r * 0.62, 0.35, 0.7); // lower segment, to the wrist or ankle
     ball(leg.end, r * 0.62, PART.leg, 0.7);
-    for (const tip of leg.tips) { tube(leg.end, tip, 4.3, 2.2, 0.7, 1); ball(tip, 2.2, PART.leg, 1); }
+    for (const digit of leg.digits) { // each finger or toe: two pieces with a knuckle between them
+      tube(leg.end, digit.knuckle, 4.3, 3.2, 0.7, 0.86); ball(digit.knuckle, 3.2, PART.leg, 0.86);
+      tube(digit.knuckle, digit.tip, 3.2, 2.2, 0.86, 1); ball(digit.tip, 2.2, PART.leg, 1);
+    }
   }
   // eyes: beads sitting on the head, carrying the skin's coordinates at that spot
   for (const eye of a.eyes) {

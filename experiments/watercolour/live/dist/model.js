@@ -152,16 +152,30 @@ export const SPINE_JOINTS = [
     { name: 'neck', at: 0.20, spread: 0.10, limit: 30 },
     { name: 'chest', at: 0.31, spread: 0.12, limit: 25 },
     { name: 'waist', at: 0.45, spread: 0.12, limit: 25 },
-    { name: 'tail base', at: 0.57, spread: 0.10, limit: 35 },
-    { name: 'tail middle', at: 0.72, spread: 0.12, limit: 45 },
-    { name: 'tail end', at: 0.86, spread: 0.12, limit: 45 },
+    { name: 'tail base', at: 0.56, spread: 0.07, limit: 30 },
+    { name: 'tail 2', at: 0.63, spread: 0.07, limit: 25 }, // lower than its neighbours, because her tail already curves here at rest
+    { name: 'tail 3', at: 0.70, spread: 0.07, limit: 30 },
+    { name: 'tail 4', at: 0.77, spread: 0.07, limit: 45 },
+    { name: 'tail 5', at: 0.84, spread: 0.07, limit: 50 },
+    { name: 'tail tip', at: 0.91, spread: 0.07, limit: 55 },
 ];
+/** Where her tail begins (fraction of L). The spine joints behind this are her tail joints. A real tail has many more
+ *  vertebrae than six, but six bends spread over the tail curl it as smoothly. */
+export const TAIL_FROM = 0.53;
+export const isTailJoint = (joint) => joint.at > TAIL_FROM;
 /** The point of her body that stays where it is when her spine bends (fraction of L): the middle of her trunk. */
 export const SPINE_ANCHOR = 0.38;
 export const LEG_NAMES = ['front left', 'front right', 'back left', 'back right'];
 export const LEG_LIMIT = { shoulder: 50, elbow: 60 };
 export const GILL_LIMIT = { spread: 30, lift: 30, curl: 40 };
-export const REST = { wave: 0, phase: 0, spine: SPINE_JOINTS.map(() => 0), legs: LEG_NAMES.map(() => ({ shoulder: 0, elbow: 0 })), gills: { spread: 0, lift: 0, curl: 0 } };
+export const TAIL_RANGE = { curl: [-100, 100], lift: [-20, 60] };
+export const HAND_RANGE = { spread: [-40, 40], curl: [-40, 70] };
+/** How far along a digit its knuckle is. */
+export const KNUCKLE_AT = 0.55;
+export const REST = {
+    wave: 0, phase: 0, spine: SPINE_JOINTS.map(() => 0), legs: LEG_NAMES.map(() => ({ shoulder: 0, elbow: 0 })),
+    hands: LEG_NAMES.map(() => ({ spread: 0, curls: [] })), gills: { spread: 0, lift: 0, curl: 0 }, tail: { curl: 0, lift: 0 },
+};
 const REST_SPINE = restSpine();
 const REST_ARC = (() => { const a = [0]; for (let i = 1; i < REST_SPINE.length; i++)
     a.push(a[i - 1] + Math.hypot(REST_SPINE[i][0] - REST_SPINE[i - 1][0], REST_SPINE[i][1] - REST_SPINE[i - 1][1])); return a; })();
@@ -201,6 +215,17 @@ export function spineTurn(bends, s) {
     }
     return turn;
 }
+/** The bend at each spine joint once the whole-tail curl is added to the tail joints. No joint goes past its limit,
+ *  whatever the pose asks for, so sliders and moves added together can never fold her over herself at one joint. */
+export function spineBends(pose) {
+    return SPINE_JOINTS.map((joint, j) => {
+        const asked = (pose.spine[j] ?? 0) + (isTailJoint(joint) ? pose.tail.curl / 100 * joint.limit : 0);
+        return Math.max(-joint.limit, Math.min(joint.limit, asked));
+    });
+}
+/** How far the tail's axis is tipped up at a place along the body (fraction of L), in radians, for a tail lift in
+ *  degrees. It is zero ahead of the tail and reaches the full lift near the tail tip. */
+export const tailPitch = (lift, s) => rad(lift) * sm(0.55, 0.92, s);
 /** The rest midline with the spine joints bent. With no bends it is the rest midline itself. */
 export function bendSpine(bends) {
     if (bends.every(b => !b))
@@ -226,8 +251,21 @@ export function buildAxolotl(pose = REST) {
     const n = REST_SPINE.length, L = LENGTH, arc = REST_ARC;
     // pose, step 1: bend the spine at its joints. Every piece of the midline keeps its length and is turned by the bends
     // between it and the anchor, so her length never changes and the anchor never moves.
-    const bent = bendSpine(pose.spine);
-    // pose, step 2: a sideways wave that grows towards the tail (the head stays still)
+    const flat = bendSpine(spineBends(pose));
+    // pose, step 2: lift the tail. Each piece of the tail's midline is tipped up by the pitch there. Seen from above it
+    // gets shorter, and its height adds up along the tail, so the tail keeps its length.
+    const pitch = arc.map(a => tailPitch(pose.tail.lift, a / L)), axisZ = new Array(n).fill(0);
+    const bent = flat.slice();
+    if (pose.tail.lift)
+        for (let i = 1; i < n; i++) {
+            const tip = (pitch[i - 1] + pitch[i]) / 2;
+            if (!tip)
+                continue;
+            const dx = flat[i][0] - flat[i - 1][0], dy = flat[i][1] - flat[i - 1][1];
+            bent[i] = [bent[i - 1][0] + dx * Math.cos(tip), bent[i - 1][1] + dy * Math.cos(tip)];
+            axisZ[i] = axisZ[i - 1] + Math.hypot(dx, dy) * Math.sin(tip);
+        }
+    // pose, step 3: a sideways wave that grows towards the tail (the head stays still)
     const bentNormal = (i) => { const q = bent[Math.min(n - 1, i + 1)], r = bent[Math.max(0, i - 1)], l = Math.hypot(q[0] - r[0], q[1] - r[1]); return [-(q[1] - r[1]) / l, (q[0] - r[0]) / l]; };
     const spine = bent.map((p, i) => {
         if (!pose.wave)
@@ -237,6 +275,7 @@ export function buildAxolotl(pose = REST) {
     });
     const tangent = spine.map((_, i) => { const q = spine[Math.min(n - 1, i + 1)], r = spine[Math.max(0, i - 1)], l = Math.hypot(q[0] - r[0], q[1] - r[1]); return [(q[0] - r[0]) / l, (q[1] - r[1]) / l]; });
     const normal = tangent.map(([tx, ty]) => [-ty, tx]);
+    const up = tangent.map(([tx, ty], i) => [-tx * Math.sin(pitch[i]), -ty * Math.sin(pitch[i]), Math.cos(pitch[i])]);
     const frac = arc.map(a => a / L);
     const top = frac.map(s => topCurve(s) * L), bottom = frac.map(s => -bottomCurve(s) * L);
     const finTop = frac.map(s => finTopCurve(s) * L), finBottom = frac.map(s => finBottomCurve(s) * L);
@@ -271,7 +310,7 @@ export function buildAxolotl(pose = REST) {
     const eyes = [-1, 1].map(side => [spine[je][0] + side * normal[je][0] * eyeOff, spine[je][1] + side * normal[je][1] * eyeOff, eyeZ]);
     // legs
     const legs = [];
-    const leg = (name, at, side, stride, spec, turn) => {
+    const leg = (name, at, side, stride, spec, turn, hand) => {
         const j = stationAt(arc, at), out = [side * normal[j][0], side * normal[j][1]], fwd = [-tangent[j][0], -tangent[j][1]];
         const dir = (a) => { const c = Math.cos(rad(a)), q = Math.sin(rad(a)); return [out[0] * c + fwd[0] * q, out[1] * c + fwd[1] * q]; };
         const step = (p, d, len) => [p[0] + d[0] * len, p[1] + d[1] * len];
@@ -282,17 +321,30 @@ export function buildAxolotl(pose = REST) {
         const joint2 = step(root2, dir(upperAt), spec.len[0] * L), end2 = step(joint2, dir(lowerAt), spec.len[1] * L);
         const zRoot = zc - 0.35 * hh, zFoot = ground + spec.radius * 0.5; // the leg leaves the flank low down; the foot rests on the ground
         const centre = Math.atan2(dir(handAt)[1], dir(handAt)[0]);
-        const tips = Array.from({ length: spec.digits }, (_, k) => {
-            const a = centre + rad(spec.spread) * (k / (spec.digits - 1) - 0.5), len = spec.len[2] * L * (0.85 + 0.15 * Math.sin(Math.PI * k / (spec.digits - 1)));
-            return [end2[0] + Math.cos(a) * len, end2[1] + Math.sin(a) * len, ground + 2];
+        const fan = rad(spec.spread + hand.spread), zTip = ground + 2;
+        const digits = Array.from({ length: spec.digits }, (_, k) => {
+            const a = centre + fan * (k / (spec.digits - 1) - 0.5), len = spec.len[2] * L * (0.85 + 0.15 * Math.sin(Math.PI * k / (spec.digits - 1)));
+            // The digit is two straight pieces in the upright plane through its direction. At rest they lie in one line from
+            // the wrist (a little above the ground) down to the tip (on the ground). Both pieces keep their lengths.
+            const ux = Math.cos(a), uy = Math.sin(a), drop = zTip - zFoot, whole = Math.hypot(len, drop), l1 = KNUCKLE_AT * whole, l2 = whole - l1, curl = rad(hand.curls[k] ?? 0);
+            const place = (out, high) => [end2[0] + ux * out, end2[1] + uy * out, zFoot + high]; // a point "out" px along the digit and "high" px above the wrist
+            if (curl >= 0) { // arched: the knuckle rises and the tip slides in along the ground
+                const reach = Math.sqrt(l1 * l1 + l2 * l2 + 2 * l1 * l2 * Math.cos(curl)), flat = Math.sqrt(Math.max(0, reach * reach - drop * drop));
+                const along = (l1 * l1 - l2 * l2 + reach * reach) / (2 * reach), rise = Math.sqrt(Math.max(0, l1 * l1 - along * along)), bo = flat / reach, bh = drop / reach;
+                return { knuckle: place(along * bo - rise * bh, along * bh + rise * bo), tip: place(flat, drop) };
+            }
+            // straightened past flat: the first piece stays where it is and the second piece tips up
+            const bo = len / whole, bh = drop / whole, c = Math.cos(-curl), q = Math.sin(-curl);
+            return { knuckle: place(l1 * bo, l1 * bh), tip: place(l1 * bo + l2 * (bo * c - bh * q), l1 * bh + l2 * (bh * c + bo * q)) };
         });
-        legs.push({ name, root: [root2[0], root2[1], zRoot], joint: [joint2[0], joint2[1], zRoot - 0.15 * hh], end: [end2[0], end2[1], zFoot], tips, radius: spec.radius });
+        const tips = digits.map(d => d.tip);
+        legs.push({ name, root: [root2[0], root2[1], zRoot], joint: [joint2[0], joint2[1], zRoot - 0.15 * hh], end: [end2[0], end2[1], zFoot], digits, tips, radius: spec.radius });
     };
-    const still = { shoulder: 0, elbow: 0 };
-    leg(LEG_NAMES[0], SHOULDER_AT, 1, STRIDE, FRONT_LEG, pose.legs[0] ?? still);
-    leg(LEG_NAMES[1], SHOULDER_AT, -1, -STRIDE, FRONT_LEG, pose.legs[1] ?? still);
-    leg(LEG_NAMES[2], HIP_AT, 1, -STRIDE, BACK_LEG, pose.legs[2] ?? still);
-    leg(LEG_NAMES[3], HIP_AT, -1, STRIDE, BACK_LEG, pose.legs[3] ?? still);
+    const still = { shoulder: 0, elbow: 0 }, open = { spread: 0, curls: [] };
+    leg(LEG_NAMES[0], SHOULDER_AT, 1, STRIDE, FRONT_LEG, pose.legs[0] ?? still, pose.hands[0] ?? open);
+    leg(LEG_NAMES[1], SHOULDER_AT, -1, -STRIDE, FRONT_LEG, pose.legs[1] ?? still, pose.hands[1] ?? open);
+    leg(LEG_NAMES[2], HIP_AT, 1, -STRIDE, BACK_LEG, pose.legs[2] ?? still, pose.hands[2] ?? open);
+    leg(LEG_NAMES[3], HIP_AT, -1, STRIDE, BACK_LEG, pose.legs[3] ?? still, pose.hands[3] ?? open);
     // gills
     const unit3 = (p) => { const l = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / l, p[1] / l, p[2] / l]; };
     const squared = (x) => Math.sign(x) * Math.abs(x) ** (2 / SECTION_EXPONENT);
@@ -327,17 +379,18 @@ export function buildAxolotl(pose = REST) {
             gills.push({ name: `${spec.name} ${side === 1 ? 'left' : 'right'}`, side, root, run, points, along, across, halfWidth, halfThick, fringeRear, fringeFront });
         }
     // her skeleton in this pose, for drawing: the spine through its joints, each leg, and each gill frond
-    const onSpine = (at) => { const i = stationAt(arc, at); return [spine[i][0], spine[i][1], (top[i] + bottom[i]) / 2]; };
-    const bones = [{ name: 'spine', points: spine.flatMap((p, i) => i % 12 === 0 || i === n - 1 ? [[p[0], p[1], (top[i] + bottom[i]) / 2]] : []) }];
+    const middle = (i) => { const h = (top[i] + bottom[i]) / 2; return [spine[i][0] + up[i][0] * h, spine[i][1] + up[i][1] * h, axisZ[i] + up[i][2] * h]; }; // the middle of the body at a midline point
+    const onSpine = (at) => middle(stationAt(arc, at));
+    const bones = [{ name: 'spine', points: spine.flatMap((_, i) => i % 12 === 0 || i === n - 1 ? [middle(i)] : []) }];
     const joints = [...SPINE_JOINTS.map(j => ({ name: j.name, at: onSpine(j.at), kind: 'spine' })), { name: 'anchor', at: onSpine(SPINE_ANCHOR), kind: 'anchor' }];
     for (const l of legs) {
         const front = l.name.startsWith('front');
-        bones.push({ name: l.name, points: [onSpine(front ? SHOULDER_AT : HIP_AT), l.root, l.joint, l.end] }, ...l.tips.map((tip, k) => ({ name: `${l.name} digit ${k + 1}`, points: [l.end, tip] })));
-        joints.push({ name: `${l.name} ${front ? 'shoulder' : 'hip'}`, at: l.root, kind: 'leg' }, { name: `${l.name} ${front ? 'elbow' : 'knee'}`, at: l.joint, kind: 'leg' }, { name: `${l.name} ${front ? 'wrist' : 'ankle'}`, at: l.end, kind: 'leg' });
+        bones.push({ name: l.name, points: [onSpine(front ? SHOULDER_AT : HIP_AT), l.root, l.joint, l.end] }, ...l.digits.map((d, k) => ({ name: `${l.name} digit ${k + 1}`, points: [l.end, d.knuckle, d.tip] })));
+        joints.push({ name: `${l.name} ${front ? 'shoulder' : 'hip'}`, at: l.root, kind: 'leg' }, { name: `${l.name} ${front ? 'elbow' : 'knee'}`, at: l.joint, kind: 'leg' }, { name: `${l.name} ${front ? 'wrist' : 'ankle'}`, at: l.end, kind: 'leg' }, ...l.digits.map((d, k) => ({ name: `${l.name} knuckle ${k + 1}`, at: d.knuckle, kind: 'digit' })));
     }
     for (const g of gills) {
         bones.push({ name: `${g.name} gill`, points: g.points.filter((_, k) => k % 4 === 0) });
         joints.push({ name: `${g.name} gill root`, at: g.points[0], kind: 'gill' });
     }
-    return { L, spine, arc, tangent, normal, halfWidth: HALF_PX, top, bottom, finTop, finBottom, eyes, eyeRadius: EYE_RADIUS, mouth, nostrils, legs, gills, ground, bones, joints };
+    return { L, spine, arc, tangent, normal, halfWidth: HALF_PX, axisZ, up, top, bottom, finTop, finBottom, eyes, eyeRadius: EYE_RADIUS, mouth, nostrils, legs, gills, ground, bones, joints };
 }

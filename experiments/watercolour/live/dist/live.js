@@ -1,6 +1,7 @@
 // The live watercolour page: builds the axolotl model, draws it with WebGL in four kinds of pass (see shaders.ts),
 // and reads the controls. State (the view, the pose, the clock) lives here at the edge; model.ts and mesh.ts are pure.
-import { buildAxolotl, SPINE_JOINTS, LEG_NAMES, LEG_LIMIT, GILL_LIMIT } from './model.js';
+import { buildAxolotl, isTailJoint, SPINE_JOINTS, LEG_NAMES, LEG_LIMIT, GILL_LIMIT, TAIL_RANGE, HAND_RANGE } from './model.js';
+import { MOVES, addToPose } from './moves.js';
 import { buildMesh, VERTEX_FLOATS } from './mesh.js';
 import { GEOMETRY_VS, GEOMETRY_FS, SCREEN_VS, PAINT_FS, BLUR_FS, PAPER_FS } from './shaders.js';
 const WIDTH = 1000, HEIGHT = 700, CENTRE = [500, 350];
@@ -107,7 +108,8 @@ async function start() {
     };
     const settings = {
         view: { tilt: 0, spin: 0, zoom: 1 }, wiggle: 0, flow: 1, flowSpeed: 1, playing: true,
-        spine: SPINE_JOINTS.map(() => 0), legs: LEG_NAMES.map(() => ({ shoulder: 0, elbow: 0 })), gills: { spread: 0, lift: 0, curl: 0 }, skeleton: false,
+        spine: SPINE_JOINTS.map(() => 0), legs: LEG_NAMES.map(() => ({ shoulder: 0, elbow: 0 })), hands: LEG_NAMES.map(() => ({ spread: 0, curls: [] })),
+        gills: { spread: 0, lift: 0, curl: 0 }, tail: { curl: 0, lift: 0 }, skeleton: false, moves: new Set(),
     };
     let clock = 0, last = performance.now(), frames = 0, fpsSince = last;
     const uni = (p, name) => gl.getUniformLocation(p, name);
@@ -126,8 +128,13 @@ async function start() {
     const draw = () => {
         // pose: rebuild the animal only when it moves
         const phase = settings.wiggle > 0 ? clock * 2.2 : 0;
-        if (phase !== meshPhase || poseStamp !== builtStamp || indexCount === 0) {
-            axolotl = buildAxolotl({ wave: settings.wiggle, phase, spine: settings.spine, legs: settings.legs, gills: settings.gills });
+        const moving = settings.moves.size > 0; // a move changes her pose every frame
+        if (moving || phase !== meshPhase || poseStamp !== builtStamp || indexCount === 0) {
+            let pose = { wave: settings.wiggle, phase, spine: settings.spine, legs: settings.legs, hands: settings.hands, gills: settings.gills, tail: settings.tail };
+            for (const move of MOVES)
+                if (settings.moves.has(move.name))
+                    pose = addToPose(pose, move.at(clock));
+            axolotl = buildAxolotl(pose);
             upload(axolotl);
             meshPhase = phase;
             builtStamp = poseStamp;
@@ -209,7 +216,7 @@ async function start() {
             }
         }
         for (const joint of axolotl.joints) {
-            const [x, y] = project(joint.at, v), r = joint.kind === 'spine' ? 5 : 3.5;
+            const [x, y] = project(joint.at, v), r = joint.kind === 'spine' ? 5 : joint.kind === 'digit' ? 2.2 : 3.5;
             pen.fillStyle = joint.kind === 'anchor' ? '#ea9d34' : joint.kind === 'spine' ? '#286983' : '#56949f';
             pen.strokeStyle = '#faf4ed';
             pen.lineWidth = 1.5;
@@ -269,11 +276,11 @@ async function start() {
     // pose controls: one slider for every joint, built here so they always match the model's joints
     const poseBox = document.getElementById('pose');
     const synced = []; // each entry sets one slider back to the value in settings
-    const poseSlider = (group, label, limit, get, set) => {
+    const poseSlider = (group, label, range, get, set) => {
         const row = document.createElement('label'), name = document.createElement('span'), input = document.createElement('input'), out = document.createElement('span');
         input.type = 'range';
-        input.min = String(-limit);
-        input.max = String(limit);
+        input.min = String(range[0]);
+        input.max = String(range[1]);
         input.step = '1';
         name.className = 'name';
         name.textContent = label;
@@ -285,28 +292,41 @@ async function start() {
         synced.push(show);
         show();
     };
-    const poseGroup = (title) => {
-        const group = document.createElement('div'), heading = document.createElement('h2');
-        group.className = 'group';
+    const poseGroup = (title, open) => {
+        const group = document.createElement('details'), heading = document.createElement('summary'), rows = document.createElement('div');
+        group.open = open;
         heading.textContent = title;
-        group.append(heading);
+        rows.className = 'group';
+        group.append(heading, rows);
         poseBox?.append(group);
-        return group;
+        return rows;
     };
     const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+    const both = (limit) => [-limit, limit];
     if (poseBox) {
-        const spineGroup = poseGroup('Spine');
-        SPINE_JOINTS.forEach((joint, j) => poseSlider(spineGroup, capital(joint.name), joint.limit, () => settings.spine[j], x => { settings.spine[j] = x; }));
+        const tailGroup = poseGroup('Tail', true);
+        poseSlider(tailGroup, 'Curl', TAIL_RANGE.curl, () => settings.tail.curl, x => { settings.tail.curl = x; });
+        poseSlider(tailGroup, 'Lift', TAIL_RANGE.lift, () => settings.tail.lift, x => { settings.tail.lift = x; });
+        SPINE_JOINTS.forEach((joint, j) => { if (isTailJoint(joint))
+            poseSlider(tailGroup, capital(joint.name), both(joint.limit), () => settings.spine[j], x => { settings.spine[j] = x; }); });
+        const handGroup = poseGroup('Hands and feet', true);
+        for (const [k, name] of ['Left hand', 'Right hand', 'Left foot', 'Right foot'].entries()) {
+            poseSlider(handGroup, name + ' spread', HAND_RANGE.spread, () => settings.hands[k].spread, x => { settings.hands[k].spread = x; });
+            poseSlider(handGroup, name + ' curl', HAND_RANGE.curl, () => settings.hands[k].curls[0] ?? 0, x => { settings.hands[k].curls = [x, x, x, x, x]; }); // one slider curls every digit of that hand
+        }
+        const spineGroup = poseGroup('Spine', false);
+        SPINE_JOINTS.forEach((joint, j) => { if (!isTailJoint(joint))
+            poseSlider(spineGroup, capital(joint.name), both(joint.limit), () => settings.spine[j], x => { settings.spine[j] = x; }); });
         for (const [title, first, upper, lower] of [['Front legs', 0, 'shoulder', 'elbow'], ['Back legs', 2, 'hip', 'knee']]) {
-            const group = poseGroup(title);
+            const group = poseGroup(title, false);
             for (const [k, side] of ['Left', 'Right'].entries()) {
-                poseSlider(group, side + ' ' + upper, LEG_LIMIT.shoulder, () => settings.legs[first + k].shoulder, x => { settings.legs[first + k].shoulder = x; });
-                poseSlider(group, side + ' ' + lower, LEG_LIMIT.elbow, () => settings.legs[first + k].elbow, x => { settings.legs[first + k].elbow = x; });
+                poseSlider(group, side + ' ' + upper, both(LEG_LIMIT.shoulder), () => settings.legs[first + k].shoulder, x => { settings.legs[first + k].shoulder = x; });
+                poseSlider(group, side + ' ' + lower, both(LEG_LIMIT.elbow), () => settings.legs[first + k].elbow, x => { settings.legs[first + k].elbow = x; });
             }
         }
-        const gillGroup = poseGroup('Gills');
+        const gillGroup = poseGroup('Gills', false);
         for (const part of ['spread', 'lift', 'curl'])
-            poseSlider(gillGroup, capital(part), GILL_LIMIT[part], () => settings.gills[part], x => { settings.gills[part] = x; });
+            poseSlider(gillGroup, capital(part), both(GILL_LIMIT[part]), () => settings.gills[part], x => { settings.gills[part] = x; });
     }
     /** Set some or all of her pose from outside the sliders, then move the sliders to match. */
     const setPose = (pose) => {
@@ -314,14 +334,34 @@ async function start() {
             settings.spine = SPINE_JOINTS.map((_, j) => pose.spine?.[j] ?? 0);
         if (pose.legs)
             settings.legs = LEG_NAMES.map((_, k) => ({ shoulder: pose.legs?.[k]?.shoulder ?? 0, elbow: pose.legs?.[k]?.elbow ?? 0 }));
+        if (pose.hands)
+            settings.hands = LEG_NAMES.map((_, k) => ({ spread: pose.hands?.[k]?.spread ?? 0, curls: [...(pose.hands?.[k]?.curls ?? [])] }));
         if (pose.gills)
             settings.gills = { ...pose.gills };
+        if (pose.tail)
+            settings.tail = { ...pose.tail };
         poseStamp++;
         synced.forEach(show => show());
     };
-    document.getElementById('pose-reset')?.addEventListener('click', () => setPose({ spine: [], legs: [], gills: { spread: 0, lift: 0, curl: 0 } }));
+    document.getElementById('pose-reset')?.addEventListener('click', () => setPose({ spine: [], legs: [], hands: [], gills: { spread: 0, lift: 0, curl: 0 }, tail: { curl: 0, lift: 0 } }));
     const bonesButton = document.getElementById('skeleton');
     bonesButton?.addEventListener('click', () => { settings.skeleton = !settings.skeleton; bonesButton.textContent = settings.skeleton ? 'Hide skeleton' : 'Show skeleton'; });
+    // looping moves: one button each, which turns the move on or off
+    const moveBox = document.getElementById('moves');
+    for (const move of MOVES) {
+        const button = document.createElement('button');
+        button.textContent = move.label;
+        button.addEventListener('click', () => {
+            if (settings.moves.has(move.name))
+                settings.moves.delete(move.name);
+            else
+                settings.moves.add(move.name);
+            button.classList.toggle('on', settings.moves.has(move.name));
+            button.setAttribute('aria-pressed', String(settings.moves.has(move.name)));
+            poseStamp++;
+        });
+        moveBox?.append(button);
+    }
     // for checks from outside the page: set the view, pose and clock, draw once, read the settings
     window.luluLive = { settings, setView, setPose, drawAt: (time) => { clock = time; draw(); }, axolotl: () => axolotl };
     const message = document.getElementById('message');

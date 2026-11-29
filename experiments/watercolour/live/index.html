@@ -17,11 +17,13 @@
   button { font: inherit; color: var(--text); background: var(--overlay); border: 1px solid var(--muted); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
   .stage { position: relative; max-width: 1000px; }
   #bones { position: absolute; left: 0; top: 0; background: none; pointer-events: none; }
-  .group { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin: 8px 0; }
-  .group h2 { font-size: 13px; font-weight: 600; margin: 0; width: 100%; color: var(--rose); }
-  #pose label { width: 250px; }
-  #pose .name { width: 8em; }
+  .group { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin: 6px 0 10px; }
+  details { margin: 6px 0; }
+  summary { font-size: 13px; font-weight: 600; color: var(--rose); cursor: pointer; }
+  #pose label { width: 280px; }
+  #pose .name { width: 10em; }
   #pose input[type=range] { width: 100px; }
+  button.on { background: var(--foam); color: var(--base); border-color: var(--foam); }
   #message { color: var(--rose); min-height: 1.4em; }
   #fps { color: var(--muted); }
 </style>
@@ -44,6 +46,7 @@
   <label>Tail wiggle <input id="wiggle" type="range" min="0" max="60" step="1" value="0"><span class="value" id="wiggle-value"></span></label>
   <label>Colour flow <input id="flow" type="range" min="0" max="2" step="0.1" value="1"><span class="value" id="flow-value"></span></label>
 </div>
+<div class="row" id="moves"></div>
 <div class="row">
   <button id="skeleton">Show skeleton</button>
   <button id="pose-reset">Reset pose</button>
