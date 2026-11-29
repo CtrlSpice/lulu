@@ -1,0 +1,15 @@
+{
+  "name": "lulu-watercolour-telescope",
+  "private": true,
+  "type": "module",
+  "description": "Lulu's telescope: a 3D prop painted live in watercolour in WebGL, in the same way as the live watercolour Lulu.",
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "luts": "node tools/make-luts.ts",
+    "test": "tsc && node tools/check-model.ts tools/reference/pixel-telescope.txt"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
