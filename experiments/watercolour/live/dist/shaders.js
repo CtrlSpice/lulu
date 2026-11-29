@@ -61,20 +61,38 @@ vec2 flowed(vec2 P) {
 // Costal grooves: 13 a side (counted on living axolotls: 13.3 +/- 1.0, Scientific Reports 2024, doi 10.1038/s41598-024-62264-z),
 // from just behind the front legs to just ahead of the back legs.
 const float GROOVES = 13.0, GROOVE_FIRST = 0.258, GROOVE_STEP = (0.502 - 0.258) / 12.0;
+// A few whole wine stains in a row down each side, between the dark band on the back and the top of the costal
+// grooves (where the user drew them: 0.39 to 0.68 of the way from the spine to the side, from the back of the head to
+// the base of the tail). The row is cut into cells along the body, and each cell holds one stain or none. Each stain
+// is one complete blob with its own place, size, strength and ragged edge. An earlier version cut a blotch pattern off at the
+// edges of the row, which left thin scratch-like slivers that came and went as the paint drifted.
+// along: px along the body after the paint's drift, so the stains drift towards the tail with the rest of the paint.
+// lat: px out from the midline, not drifted, so the stains stay inside their row.
+const float STAIN_CELL = 85.0;
+float sideStains(float s, float across, float c, float along, float lat) {
+  if (c < 0.2 || c > 0.85) return 0.0;
+  float halfWidth = abs(lat) / max(abs(across), 0.05), side = lat < 0.0 ? 0.0 : 1.0, cell = floor(along / STAIN_CELL);
+  float ragged = 0.7 * (fbm(vec2(along, lat) / 11.0, 3) - 0.5), stain = 0.0;
+  for (int i = -1; i <= 1; i++) {
+    vec2 id = vec2(cell + float(i), 11.0 + 3.0 * side);
+    if (hash(id) < 0.4) continue; // four cells in ten are empty, which leaves about four stains a side
+    float size = 9.0 + 5.0 * hash(id + 2.63), strength = 0.45 + 0.5 * hash(id + 7.7);
+    vec2 centre = vec2((id.x + 0.5 + 0.5 * (hash(id + 0.37) - 0.5)) * STAIN_CELL, (0.42 + 0.16 * hash(id + 1.91)) * halfWidth);
+    vec2 d = (vec2(along, abs(lat)) - centre) / (size * vec2(0.9 + 0.5 * hash(id + 4.17), 0.7 + 0.3 * hash(id + 5.29)));
+    stain = max(stain, strength * (1.0 - smoothstep(0.6, 1.05, length(d) + ragged)));
+  }
+  return stain * smoothstep(0.1, 0.16, s) * (1.0 - smoothstep(0.6, 0.68, s));
+}
 // her skin at a place on the body: x = pink wash, y = wine (the soft wash down the back plus the blotches).
 // s: along the body; across: -1 to 1; c: how far round from the centre line of the back (0 on it, 1 at the flank, up
-// to 2 under the belly); Pf: that place in px, after the paint's drift
+// to 2 under the belly); Pf: that place in px, after the paint's drift. lat: px out from the midline, not drifted
 // creases: 1 on the body, 0 where the skin carries on past the body (a gill frond has no costal grooves)
-vec2 skin(float s, float across, float c, vec2 Pf, float creases) {
+vec2 skin(float s, float across, float c, vec2 Pf, float lat, float creases) {
   float base = 0.22 + 0.07 * across * across + 0.06 * bump(0.25, 0.2, s);
   float mid = backStrength(s) * (1.0 - smoothstep(0.45, 1.15, c)) * 0.5 * (0.75 + 0.5 * fbm(Pf / 45.0, 3)); // the band of mid-tone markings: wide across the back, then an ombre fade down each side, gone by the widest point so the lower half stays pink
-  float stainNoise = fbm(Pf / 26.0 + vec2(5.0, 0.0), 4), blot = smoothstep(0.42, 0.62, stainNoise);
+  float blot = smoothstep(0.42, 0.62, fbm(Pf / 26.0 + vec2(5.0, 0.0), 4));
   float dark = smoothstep(0.06, 0.13, s) * (1.0 - smoothstep(0.80, 0.95, s)) * bump(0.0, 0.36, c) * (0.4 + 1.1 * blot) * 1.25;
-  // a few more wine stains in a row down each side, between the dark band on the back and the top of the costal
-  // grooves (where the user drew them: 0.39 to 0.68 of the way from the spine to the side, from the back of the head to
-  // the base of the tail). They are the strongest spots of the same blotch pattern, so they sit with the others.
-  float row = smoothstep(0.3, 0.42, c) * (1.0 - smoothstep(0.6, 0.72, c)) * smoothstep(0.1, 0.16, s) * (1.0 - smoothstep(0.6, 0.68, s));
-  float stains = 1.0 * row * smoothstep(0.63, 0.73, stainNoise);
+  float stains = sideStains(s, across, c, Pf.x, lat);
   // costal grooves: the fine creases down each flank between the front and back legs, one per rib. They belong to the
   // body, so they do not drift with the paint. Each leans back a little as it goes down the side, and they fade out
   // under the belly. Upwards they stop about two thirds of the way out from the spine to the widest point of the side
@@ -142,12 +160,12 @@ void main() {
   if (part == 0) return;
   if (part == 1 || part == 4) {
     // body, and the eyes (the skin's paint continues under an eye; the bead itself is added on the paper)
-    paint = vec4(skin(s, u, v >= 0.0 ? abs(u) : 2.0 - abs(u), flowed(vec2(s * uLength, lat)), 1.0), part == 4 ? 1.0 : 0.0, 1.0);
+    paint = vec4(skin(s, u, v >= 0.0 ? abs(u) : 2.0 - abs(u), flowed(vec2(s * uLength, lat)), lat, 1.0), part == 4 ? 1.0 : 0.0, 1.0);
     if (part == 1) paint.g += 1.1 * mouthLine(px, s, w1.w, lat) + 1.4 * nostrilDot(px, s, lat, w1.w); // the mouth and nostrils: fine wine marks that stay put on her skin
   } else if (part == 2) {
     // fin: body-coloured and fleshy where it joins the body, thinning to a pale see-through membrane with a fine dark
     // line along its free edge
-    vec2 Pf = flowed(vec2(s * uLength, lat)), here = skin(s, u, abs(u), Pf, 1.0);
+    vec2 Pf = flowed(vec2(s * uLength, lat)), here = skin(s, u, abs(u), Pf, lat, 1.0);
     float h = abs(v) - 1.0, tall = 1.0 / max(w1.z, 1e-3); // h: 0 at the base, 1 at the free edge; tall: the fin's height on screen in px
     float thin = smoothstep(0.02, 0.3, h);
     float margin = (1.0 - smoothstep(1.0, 2.6, (1.0 - h) * tall)) * mix(0.45, 1.0, smoothstep(5.0, 14.0, tall));
@@ -177,7 +195,7 @@ void main() {
     float along = root.x * uLength + run.x * s + u * wide * heading.y;  // px from the snout along the body
     float outward = abs(root.w) + run.y * s - u * wide * heading.x;     // px out from the midline
     float round_ = outward * abs(root.y / root.w);                      // the same measure as on the body: 1 at its widest point
-    vec2 here = skin(along / uLength, min(round_, 1.0), round_, flowed(vec2(along, sign(root.w) * outward)), 0.0);
+    vec2 here = skin(along / uLength, min(round_, 1.0), round_, flowed(vec2(along, sign(root.w) * outward)), sign(root.w) * outward, 0.0);
     paint = vec4(here.x, here.y + away * (0.34 * smoothstep(0.1, -0.9, v) + 0.05 * s) + 0.8 * outline, 0.0, 1.0);
   } else {
     // the gill under the frond: a wine ground, the filaments drawn on it as fine light lines, and a light band around
