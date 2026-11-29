@@ -1,6 +1,6 @@
 // The live watercolour page: builds the axolotl model, draws it with WebGL in four kinds of pass (see shaders.ts),
 // and reads the controls. State (the view, the pose, the clock) lives here at the edge; model.ts and mesh.ts are pure.
-import { buildAxolotl, type Axolotl, type Vec3 } from './model.js';
+import { buildAxolotl, SPINE_JOINTS, LEG_NAMES, LEG_LIMIT, GILL_LIMIT, type Axolotl, type Vec3 } from './model.js';
 import { buildMesh, VERTEX_FLOATS } from './mesh.js';
 import { GEOMETRY_VS, GEOMETRY_FS, SCREEN_VS, PAINT_FS, BLUR_FS, PAPER_FS } from './shaders.js';
 
@@ -9,7 +9,12 @@ const WIDTH = 1000, HEIGHT = 700, CENTRE: readonly [number, number] = [500, 350]
 interface View { tilt: number; spin: number; zoom: number; }           // degrees, degrees, scale
 // flowSpeed: how fast the paint's clock runs compared with the tail's (1 = the same). It has no control on the page;
 // it is set from outside when recording, to show the colour flow faster without speeding up the tail.
-interface Settings { view: View; wiggle: number; flow: number; flowSpeed: number; playing: boolean; }
+// spine, legs, gills: her pose, as the model's Pose describes it (degrees away from her rest pose).
+// skeleton: whether her bones and joints are drawn over the picture.
+interface Settings {
+  view: View; wiggle: number; flow: number; flowSpeed: number; playing: boolean;
+  spine: number[]; legs: { shoulder: number; elbow: number }[]; gills: { spread: number; lift: number; curl: number }; skeleton: boolean;
+}
 interface InkTables { paperLin: number[]; body: number[]; wine: number[]; }
 interface Target { fbo: WebGLFramebuffer; textures: WebGLTexture[]; }
 
@@ -89,6 +94,7 @@ async function start(): Promise<void> {
   const screenVao = gl.createVertexArray();
 
   let axolotl: Axolotl = buildAxolotl(), indexCount = 0, meshPhase = NaN;
+  let poseStamp = 0, builtStamp = -1; // poseStamp goes up whenever a pose control changes, so the animal is rebuilt once
   const upload = (a: Axolotl): void => {
     const mesh = buildMesh(a);
     gl.bindVertexArray(vao);
@@ -97,7 +103,10 @@ async function start(): Promise<void> {
     indexCount = mesh.indices.length;
   };
 
-  const settings: Settings = { view: { tilt: 0, spin: 0, zoom: 1 }, wiggle: 0, flow: 1, flowSpeed: 1, playing: true };
+  const settings: Settings = {
+    view: { tilt: 0, spin: 0, zoom: 1 }, wiggle: 0, flow: 1, flowSpeed: 1, playing: true,
+    spine: SPINE_JOINTS.map(() => 0), legs: LEG_NAMES.map(() => ({ shoulder: 0, elbow: 0 })), gills: { spread: 0, lift: 0, curl: 0 }, skeleton: false,
+  };
   let clock = 0, last = performance.now(), frames = 0, fpsSince = last;
 
   const uni = (p: WebGLProgram, name: string): WebGLUniformLocation | null => gl.getUniformLocation(p, name);
@@ -112,7 +121,10 @@ async function start(): Promise<void> {
   const draw = (): void => {
     // pose: rebuild the animal only when it moves
     const phase = settings.wiggle > 0 ? clock * 2.2 : 0;
-    if (phase !== meshPhase || indexCount === 0) { axolotl = buildAxolotl({ wave: settings.wiggle, phase }); upload(axolotl); meshPhase = phase; }
+    if (phase !== meshPhase || poseStamp !== builtStamp || indexCount === 0) {
+      axolotl = buildAxolotl({ wave: settings.wiggle, phase, spine: settings.spine, legs: settings.legs, gills: settings.gills });
+      upload(axolotl); meshPhase = phase; builtStamp = poseStamp;
+    }
     const v = settings.view;
     // 1. geometry: where on the animal each pixel is
     gl.bindFramebuffer(gl.FRAMEBUFFER, where.fbo); gl.viewport(0, 0, WIDTH, HEIGHT);
@@ -145,6 +157,32 @@ async function start(): Promise<void> {
     gl.uniform1f(uni(paper, 'uEyeRadius'), axolotl.eyeRadius);
     gl.uniform2fv(uni(paper, 'uEye'), new Float32Array([eyes[0][0], eyes[0][1], eyes[1][0], eyes[1][1]]));
     screenPass(null);
+    drawSkeleton();
+  };
+
+  // her skeleton, drawn on a second canvas that lies over the picture: bones as lines, joints as dots, the anchor as a square
+  const pen = (document.getElementById('bones') as HTMLCanvasElement | null)?.getContext('2d') ?? null;
+  const drawSkeleton = (): void => {
+    if (!pen) return;
+    pen.clearRect(0, 0, WIDTH, HEIGHT);
+    if (!settings.skeleton) return;
+    const v = settings.view;
+    pen.lineCap = 'round'; pen.lineJoin = 'round';
+    for (const [width, colour] of [[5, 'rgba(250, 244, 237, 0.85)'], [2, '#286983']] as const) { // a pale edge under each line keeps it readable on dark paint
+      pen.lineWidth = width; pen.strokeStyle = colour;
+      for (const bone of axolotl.bones) {
+        pen.beginPath();
+        bone.points.forEach((p, k) => { const [x, y] = project(p, v); if (k === 0) pen.moveTo(x, y); else pen.lineTo(x, y); });
+        pen.stroke();
+      }
+    }
+    for (const joint of axolotl.joints) {
+      const [x, y] = project(joint.at, v), r = joint.kind === 'spine' ? 5 : 3.5;
+      pen.fillStyle = joint.kind === 'anchor' ? '#ea9d34' : joint.kind === 'spine' ? '#286983' : '#56949f'; pen.strokeStyle = '#faf4ed'; pen.lineWidth = 1.5;
+      pen.beginPath();
+      if (joint.kind === 'anchor') pen.rect(x - 5, y - 5, 10, 10); else pen.arc(x, y, r, 0, 2 * Math.PI);
+      pen.fill(); pen.stroke();
+    }
   };
 
   const fpsEl = document.getElementById('fps');
@@ -175,8 +213,49 @@ async function start(): Promise<void> {
   const play = document.getElementById('play');
   play?.addEventListener('click', () => { settings.playing = !settings.playing; play.textContent = settings.playing ? 'Pause' : 'Play'; });
 
-  // for checks from outside the page: set the view and clock, draw once, read the settings
-  (window as unknown as { luluLive: unknown }).luluLive = { settings, setView, drawAt: (time: number): void => { clock = time; draw(); }, axolotl: (): Axolotl => axolotl };
+  // pose controls: one slider for every joint, built here so they always match the model's joints
+  const poseBox = document.getElementById('pose');
+  const synced: (() => void)[] = []; // each entry sets one slider back to the value in settings
+  const poseSlider = (group: HTMLElement, label: string, limit: number, get: () => number, set: (value: number) => void): void => {
+    const row = document.createElement('label'), name = document.createElement('span'), input = document.createElement('input'), out = document.createElement('span');
+    input.type = 'range'; input.min = String(-limit); input.max = String(limit); input.step = '1';
+    name.className = 'name'; name.textContent = label; out.className = 'value';
+    const show = (): void => { input.value = String(get()); out.textContent = String(get()); };
+    input.addEventListener('input', () => { set(Number(input.value)); out.textContent = input.value; poseStamp++; });
+    row.append(name, input, out); group.append(row); synced.push(show); show();
+  };
+  const poseGroup = (title: string): HTMLElement => {
+    const group = document.createElement('div'), heading = document.createElement('h2');
+    group.className = 'group'; heading.textContent = title; group.append(heading); poseBox?.append(group);
+    return group;
+  };
+  const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+  if (poseBox) {
+    const spineGroup = poseGroup('Spine');
+    SPINE_JOINTS.forEach((joint, j) => poseSlider(spineGroup, capital(joint.name), joint.limit, () => settings.spine[j], x => { settings.spine[j] = x; }));
+    for (const [title, first, upper, lower] of [['Front legs', 0, 'shoulder', 'elbow'], ['Back legs', 2, 'hip', 'knee']] as const) {
+      const group = poseGroup(title);
+      for (const [k, side] of ['Left', 'Right'].entries()) {
+        poseSlider(group, side + ' ' + upper, LEG_LIMIT.shoulder, () => settings.legs[first + k].shoulder, x => { settings.legs[first + k].shoulder = x; });
+        poseSlider(group, side + ' ' + lower, LEG_LIMIT.elbow, () => settings.legs[first + k].elbow, x => { settings.legs[first + k].elbow = x; });
+      }
+    }
+    const gillGroup = poseGroup('Gills');
+    for (const part of ['spread', 'lift', 'curl'] as const) poseSlider(gillGroup, capital(part), GILL_LIMIT[part], () => settings.gills[part], x => { settings.gills[part] = x; });
+  }
+  /** Set some or all of her pose from outside the sliders, then move the sliders to match. */
+  const setPose = (pose: { spine?: number[]; legs?: { shoulder: number; elbow: number }[]; gills?: { spread: number; lift: number; curl: number } }): void => {
+    if (pose.spine) settings.spine = SPINE_JOINTS.map((_, j) => pose.spine?.[j] ?? 0);
+    if (pose.legs) settings.legs = LEG_NAMES.map((_, k) => ({ shoulder: pose.legs?.[k]?.shoulder ?? 0, elbow: pose.legs?.[k]?.elbow ?? 0 }));
+    if (pose.gills) settings.gills = { ...pose.gills };
+    poseStamp++; synced.forEach(show => show());
+  };
+  document.getElementById('pose-reset')?.addEventListener('click', () => setPose({ spine: [], legs: [], gills: { spread: 0, lift: 0, curl: 0 } }));
+  const bonesButton = document.getElementById('skeleton');
+  bonesButton?.addEventListener('click', () => { settings.skeleton = !settings.skeleton; bonesButton.textContent = settings.skeleton ? 'Hide skeleton' : 'Show skeleton'; });
+
+  // for checks from outside the page: set the view, pose and clock, draw once, read the settings
+  (window as unknown as { luluLive: unknown }).luluLive = { settings, setView, setPose, drawAt: (time: number): void => { clock = time; draw(); }, axolotl: (): Axolotl => axolotl };
   const message = document.getElementById('message'); if (message) message.textContent = '';
   requestAnimationFrame(tick);
 }
