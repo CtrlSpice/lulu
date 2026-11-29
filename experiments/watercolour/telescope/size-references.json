@@ -1,0 +1,232 @@
+[
+ {
+  "number": 1,
+  "file": "01/image.jpg",
+  "title": "A Greenwich Pensioner on Greenwich Hill showing trippers the view through a telescope",
+  "source": "Wellcome Collection V0013384, wood engraving c.1840s, via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Greenwich_Pensioner,_on_Greenwich_Hill,_showing_trippers_t_Wellcome_V0013384.jpg",
+  "shows": "Young man standing, eye at the eyepiece of a small brass refractor on a wooden tripod, tube level.",
+  "method": "1920px copy. Tube eyepiece tip x714 to objective x1129, y482 = 415px. Tube body 29px, objective 36px. Ground = tripod feet y1218-1271, used 1245. User crown y464, chin y579, eye y482, hand 43px wide, head 54px wide.",
+  "ratios": {
+   "tube_over_head_length": 3.6,
+   "tube_over_height": 0.53,
+   "tube_over_eye_height": 0.54,
+   "diameter_over_hand": 0.7,
+   "diameter_over_head_width": 0.55,
+   "eyepiece_height_over_eye_height": 1.0,
+   "body_angle_deg": 90,
+   "tube_tilt_deg": 0,
+   "hands": "not on the telescope (one on cane)"
+  },
+  "confidence": "medium: user's feet hidden, ground taken from tripod feet"
+ },
+ {
+  "number": 2,
+  "file": "02/image.jpg",
+  "title": "Looking at Halley's Comet, 1835",
+  "source": "J. J. Chalon, watercolour, Royal Museums Greenwich PT1974, via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Looking_at_Halley%27s_Comet,_1835_RMG_PT1974.tiff",
+  "shows": "Village telescope on a tripod; the owner stands beside it pointing, a young man stoops with his eye at the eyepiece.",
+  "method": "1920px copy. Tube (1077,685) to eyepiece (1321,791) = 266px, tilt 23 deg, diameter 29px. Owner: crown y646, eye y698, chin y711, feet y1263 (head 65px, height 617, eye height 565). Viewer's feet y1366, eye at eyepiece.",
+  "ratios": {
+   "tube_over_head_length": 4.1,
+   "tube_over_height": 0.43,
+   "tube_over_eye_height": 0.47,
+   "eyepiece_height_over_standing_eye_height": 0.84,
+   "viewer_posture": "stooped about 30-40 deg forward from vertical to bring eye down to eyepiece",
+   "tube_tilt_deg": 23,
+   "hands": "viewer's hands at his sides, not on the tube"
+  },
+  "confidence": "low-medium: loose watercolour sketch, figures at slightly different depths"
+ },
+ {
+  "number": 3,
+  "file": "03/image.jpg",
+  "title": "Une alerte, place du Carrousel (Le Grelot, 3 Nov 1878)",
+  "source": "Le Grelot cover cartoon, 1878, via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Une_alerte,_place_du_Carrousel,_1878.jpg",
+  "shows": "Street telescope on a tripod tilted up about 46 deg; a man bends at the waist with his eye at the eyepiece.",
+  "method": "1920px copy. Eyepiece (804,2088) to objective (1163,1722) = 513px. Diameter 35px body. Ground y2620 (tripod feet). Pivot y1970. Standing reference (bowler man): crown y2035, eye y2088, chin y2153, feet y2642 (head 118, height 607, eye height 554). Viewer's hand 71px, head width 106px.",
+  "ratios": {
+   "tube_over_head_length": 4.3,
+   "tube_over_height": 0.85,
+   "tube_over_eye_height": 0.93,
+   "diameter_over_hand": 0.5,
+   "diameter_over_head_width": 0.33,
+   "eyepiece_height_over_standing_eye_height": 0.96,
+   "pivot_height_over_eye_height": 1.17,
+   "tube_top_over_height": 1.48,
+   "viewer_posture": "bent at the waist, torso about 45 deg from level",
+   "tube_tilt_deg": 46,
+   "hands": "hands raised in front of chest, not on the tube"
+  },
+  "confidence": "medium: caricature, heads drawn large (about 5 heads tall)"
+ },
+ {
+  "number": 4,
+  "file": "04/image.jpg",
+  "title": "Les parisiens pendant l'eclipse du 28 juillet",
+  "source": "French newspaper wood engraving (1851 eclipse), via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Les_parisiens_pendant_l%27%C3%A9clipse_du_28_Juillet.jpg",
+  "shows": "Public refractor on a tripod in a crowd, tilted about 26 deg; a man at the low end appears to have his eye at the eyepiece.",
+  "method": "1920px copy. Objective (708,629) to eyepiece (1169,855) = 513px, diameter 31px. Ground at tripod foot y1322. Bearded man near the tripod: crown y849, eye y867, chin y910 (head 61, height 473).",
+  "ratios": {
+   "tube_over_head_length": 8.4,
+   "tube_over_height": 1.08,
+   "tube_over_eye_height": 1.13,
+   "eyepiece_height_over_eye_height": 1.03,
+   "tube_tilt_deg": 26,
+   "body_angle_deg": 90
+  },
+  "confidence": "low: crowded scene, depth of figures uncertain; a larger public telescope"
+ },
+ {
+  "number": 5,
+  "file": "05/image.jpg",
+  "title": "Charles Bowman with his telescope, 1899",
+  "source": "Photograph, 1899, via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Charles_Bowman_1899.png",
+  "shows": "Real photo: man standing beside his refractor on a wooden tripod, tube tilted about 33 deg, hand resting on the tube; a chair stands beside the eyepiece.",
+  "method": "1158x938 original. Eyepiece end (420,467) to objective (1030,75) = 725px, diameter 48px mid tube. Man crown y149, eye y184, chin/beard y252, feet y867 (height 718, eye height 683, head 95-100). Head width 87, hand 38. Mount pivot y309, ground y867.",
+  "ratios": {
+   "tube_over_head_length": 7.5,
+   "tube_over_height": 1.01,
+   "tube_over_eye_height": 1.06,
+   "diameter_over_hand": 1.25,
+   "diameter_over_head_width": 0.55,
+   "eyepiece_height_over_eye_height": 0.59,
+   "pivot_height_over_eye_height": 0.82,
+   "tube_top_over_height": 1.1,
+   "eyepiece_height_over_tube_length": 0.55,
+   "body_angle_deg": 90,
+   "tube_tilt_deg": 33,
+   "hands": "one hand resting on the tube about a quarter of the way up from the eyepiece"
+  },
+  "confidence": "high for the photo; the eyepiece height suits a seated observer (chair present), not standing"
+ },
+ {
+  "number": 6,
+  "file": "06/image.jpg",
+  "title": "Le Tour de la France par deux enfants, p.229",
+  "source": "G. Bruno, school reader, 1877 edition illustration, via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:G._Bruno_-_Le_Tour_de_la_France_par_deux_enfants_p229.jpg",
+  "shows": "Navigation school room: refractor on a wooden tripod tilted 20 deg, students standing nearby (not using it).",
+  "method": "952x800 original. Eyepiece (352,277) to objective (710,147) = 381px, diameter 27px. Ground at tripod feet y612-657 (used 640). Pivot y242. Nearest standing student: head 57px, eye y287.",
+  "ratios": {
+   "tube_over_head_length": 6.7,
+   "eyepiece_height_over_eye_height": "about 1.0",
+   "tube_tilt_deg": 20,
+   "eyepiece_height_over_tube_length": 0.95
+  },
+  "confidence": "low: student stands nearer the viewer than the tripod, so ratios to him are only rough"
+ },
+ {
+  "number": 7,
+  "file": "07/image.jpg",
+  "title": "Lambie looking through the telescope (Doc McStuffins)",
+  "source": "Disney Junior, Doc McStuffins episode still, via Disney Wiki",
+  "page": "https://disney.fandom.com/wiki/File:Lambie_looking_through_the_telescope.jpg",
+  "shows": "Short-armed plush lamb standing, leaning on a stand-mounted toy telescope tilted about 60 deg; hooves around the low end of the tube.",
+  "method": "1400x1050 original. Objective centre (454,347) to low end (739,848) = 576px; body diameter 160px, objective rim 285px. Head (wool top to chin) 416-670 = 254px; head width 237px without ears; hoof 119px.",
+  "ratios": {
+   "tube_over_head_length": 2.3,
+   "diameter_over_head_width": 0.68,
+   "diameter_over_hand": 1.35,
+   "tube_tilt_deg": 60,
+   "hands": "both forelegs wrapped round the low end of the tube, at chest height"
+  },
+  "confidence": "medium; feet out of frame so no height or eyepiece-height ratio; her eye is not clearly at an eyepiece"
+ },
+ {
+  "number": 8,
+  "file": "08/image.jpg",
+  "title": "Donald looking through his telescope",
+  "source": "Disney short (Donald Duck as lookout), still via Disney Wiki",
+  "page": "https://disney.fandom.com/wiki/File:Donald_looking_through_his_telescope.jpg",
+  "shows": "Short-armed big-headed character, torso upright in a barrel, holding a handheld spyglass level to one eye.",
+  "method": "720x540 original. Spyglass objective rim x82 to eyepiece x283 = 202px. Barrel 22px mid, objective flare 84px. Head about 95px long and 95px wide; gripping hand 45px.",
+  "ratios": {
+   "tube_over_head_length": 2.1,
+   "diameter_over_hand": 0.5,
+   "objective_over_hand": 1.9,
+   "diameter_over_head_width": 0.23,
+   "body_angle_deg": 90,
+   "hands": "one fist on the barrel about 0.3 of the length from the eyepiece; the other hand covers the other eye"
+  },
+  "confidence": "medium; handheld, not stand-mounted"
+ },
+ {
+  "number": 9,
+  "file": "09/image.jpg",
+  "title": "Dot using telescope to see if Flik has returned (A Bug's Life)",
+  "source": "Pixar, A Bug's Life (1998), still via Disney Wiki",
+  "page": "https://disney.fandom.com/wiki/File:A_Bug%27s_Life_-_Dot_using_telescope_to_see_if_Flik_has_returned.png",
+  "shows": "Small character sitting up on a leaf, holding Flik's grass-and-dewdrop telescope to one eye with the hand at the eyepiece end.",
+  "method": "1920x816 original. Tube points toward camera, so length is foreshortened: projected eyepiece (865,430) to objective centre (680,380) = 190px (lower bound). Objective opening 205px. Head 375-545 = 170px; hand about 40px.",
+  "ratios": {
+   "projected_tube_over_head_length": ">=1.1 (foreshortened)",
+   "objective_over_head_length": 1.2,
+   "body_angle_deg": "about 75-80 (sitting up)",
+   "hands": "hand at the eyepiece end"
+  },
+  "confidence": "low for length; pose reference only"
+ },
+ {
+  "number": 10,
+  "file": "10/image.jpg",
+  "title": "Flik with spyglass (A Bug's Life clip art)",
+  "source": "Disney/Pixar character clip art, via Disney Wiki",
+  "page": "https://disney.fandom.com/wiki/File:Flik-spyglass.png",
+  "shows": "Flik standing on a stem holding his grass spyglass to one eye.",
+  "method": "486x541 original. Eyepiece x330,y160 to objective x462,y140 = 133px; mid diameter 40px, objective 58px, eyepiece 16px. Head 58px tall, 73px wide; hand 20px.",
+  "ratios": {
+   "tube_over_head_length": 2.3,
+   "tube_over_head_width": 1.8,
+   "diameter_over_hand": 2.0,
+   "diameter_over_head_width": 0.55,
+   "body_angle_deg": "about 75",
+   "hands": "one hand at the eyepiece end"
+  },
+  "confidence": "medium, small image"
+ },
+ {
+  "number": 11,
+  "file": "11/image.jpg",
+  "title": "Jafar repairs telescope for Stitch (Disney Dreamlight Valley)",
+  "source": "Disney game still, via Disney Wiki",
+  "page": "https://disney.fandom.com/wiki/File:Jafar_repairs_telescope_for_Stitch.png",
+  "shows": "Stand-mounted telescope tilted 39 deg; Jafar stands with a hand on the eyepiece end; Stitch (short arms, big head) jumps beside them.",
+  "method": "1438x801 original. Eyepiece (774,449) to objective (1049,229) = 352px; diameter 31-34px. Ground y742. Pivot y323. Jafar turban top y254, eye y351, hand 29px. Stitch mid-jump: head 69px long, 91 wide, body 175px top to toe.",
+  "ratios": {
+   "tube_over_jafar_height_incl_turban": 0.72,
+   "eyepiece_height_over_jafar_eye_height": 0.75,
+   "diameter_over_jafar_hand": 1.1,
+   "tube_over_stitch_height": 2.0,
+   "tube_over_stitch_head_length": 5.1,
+   "tube_tilt_deg": 39,
+   "hands": "Jafar: one hand resting on the eyepiece end"
+  },
+  "confidence": "medium; the telescope is sized to Jafar, not to Stitch, who could not reach the eyepiece (293px up vs his 175px height)"
+ },
+ {
+  "number": 12,
+  "file": "12/image.jpg",
+  "title": "Luca and Giulia figure set with telescope",
+  "source": "Mattel licensed Disney/Pixar Luca toy set, product photo via Disney Wiki",
+  "page": "https://disney.fandom.com/wiki/File:Luca-telescope-set.jpeg",
+  "shows": "Pixar-licensed scale telescope on a wooden tripod tilted 31 deg, standing beside the Luca figure (human form).",
+  "method": "900x900 original. Main tube rear (609,406) to objective (874,247) = 309px (344 with star diagonal). Diameter 32px, dew cap 47px. Luca hair top y219, eye y326, chin y380, feet y749-774 (height 543, eye height 436, head 161, head width 152, hand 60). Telescope ground y697-783 (avg 736), eyepiece y389, pivot y354.",
+  "ratios": {
+   "tube_over_head_length": 1.9,
+   "tube_over_height": 0.57,
+   "tube_over_eye_height": 0.71,
+   "diameter_over_hand": 0.53,
+   "diameter_over_head_width": 0.21,
+   "eyepiece_height_over_eye_height": "0.80-0.90",
+   "tube_top_over_height": 0.9,
+   "eyepiece_height_over_tube_length": 1.1,
+   "tube_tilt_deg": 31
+  },
+  "confidence": "medium; toy photo, not in use, tripod feet at different depths"
+ }
+]

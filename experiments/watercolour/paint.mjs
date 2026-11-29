@@ -3,7 +3,8 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-export const W = 1000, H = 700, N = W * H;
+// The sheet is 1000 x 700 unless SHEET_W or SHEET_H ask for another size (the telescope needs a taller sheet).
+export const W = +(process.env.SHEET_W ?? 1000), H = +(process.env.SHEET_H ?? 700), N = W * H;
 
 let seed = 7;
 export const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
