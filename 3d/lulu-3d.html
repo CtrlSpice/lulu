@@ -1,0 +1,207 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lulu in 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #232136; color: #e0def4; font: 13px ui-monospace, monospace; overflow: hidden; }
+  #info { position: absolute; left: 12px; top: 10px; right: 12px; color: #908caa; }
+  #info a { color: #9ccfd8; }
+  canvas { display: block; touch-action: none; }
+</style>
+<div id="info">Smooth Lulu in 3D. Drag to spin her, scroll to zoom. She uses the settings from <a href="../smooth.html" target="_blank">the smooth Lulu controls</a> and redraws when they change.</div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { defaultParams, buildShapes, withDefaults, STORAGE_KEY } from '../tools/smooth-lulu.mjs';
+import { shapesToSvg } from '../tools/smooth-svg.mjs';
+
+// One 3D unit is 100 units of the 320 x 320 front view; the ground is at front-view y = 300.
+const X3 = x => (x - 160) / 100, Y3 = y => (300 - y) / 100;
+const X2 = x => 160 + x * 100, Y2 = y => 300 - y * 100;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth, innerHeight);
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#232136');
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 1.6, 7.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.5, 0); controls.enablePan = false;
+controls.minPolarAngle = Math.PI * 0.3; controls.maxPolarAngle = Math.PI * 0.6;
+controls.minDistance = 3; controls.maxDistance = 14; controls.update();
+const hemi = new THREE.HemisphereLight('#fff6f0', '#c9a3b4', Math.PI); scene.add(hemi);
+const key = new THREE.DirectionalLight('#ffffff', 1); key.position.set(-3, 5, 4); scene.add(key);
+
+const loadParams = () => { try { return withDefaults(JSON.parse(localStorage.getItem(STORAGE_KEY)), defaultParams); } catch { return structuredClone(defaultParams); } };
+
+// Paints a set of front-view shapes onto a texture, 320 units -> 1024 pixels.
+const paint = shapes => new Promise((resolve, reject) => {
+  const img = new Image(), canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1024;
+  img.onload = () => {
+    canvas.getContext('2d').drawImage(img, 0, 0, 1024, 1024);
+    const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; resolve(tex);
+  };
+  img.onerror = reject;
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(shapesToSvg(shapes, { pixels: 1024 }));
+});
+
+// Front-view gradient (top -> mid -> bottom) as a colour for a front-view y.
+const gradientAt = (y, y0, y1, top, mid, midStop, bottom) => {
+  const t = Math.min(1, Math.max(0, (y - y0) / (y1 - y0))), m = midStop / 100, c = new THREE.Color();
+  const col = h => new THREE.Color('#' + h.slice(3));
+  return t < m ? c.lerpColors(col(top), col(mid), t / m) : c.lerpColors(col(mid), col(bottom), (t - m) / (1 - m));
+};
+const shade = (geo, mesh, colourAt) => {
+  const pos = geo.attributes.position, colours = new Float32Array(pos.count * 3), v = new THREE.Vector3();
+  mesh.updateMatrixWorld();
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld); colourAt(Y2(v.y)).toArray(colours, i * 3); }
+  geo.setAttribute('color', new THREE.BufferAttribute(colours, 3));
+};
+// A copy of a mesh with a front-view texture projected straight on from the front.
+// Faces turned away from the front fade out, so the markings never show through on the back.
+const decal = (mesh, tex) => {
+  const geo = mesh.geometry.clone(), pos = geo.attributes.position, normal = geo.attributes.normal;
+  const uv = new Float32Array(pos.count * 2), rgba = new Float32Array(pos.count * 4), v = new THREE.Vector3(), n = new THREE.Vector3();
+  const normalMatrix = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+    n.fromBufferAttribute(normal, i).applyMatrix3(normalMatrix).normalize();
+    uv[i * 2] = X2(v.x) / 320; uv[i * 2 + 1] = 1 - Y2(v.y) / 320;
+    rgba.set([1, 1, 1, THREE.MathUtils.smoothstep(n.z, 0.15, 0.45)], i * 4);
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  geo.setAttribute('color', new THREE.BufferAttribute(rgba, 4));
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  m.position.copy(mesh.position); m.rotation.copy(mesh.rotation); m.scale.copy(mesh.scale);
+  return m;
+};
+const solid = hex => new THREE.MeshLambertMaterial({ color: '#' + hex.slice(3) });
+const ellipsoid = (rx, ry, rz) => { const g = new THREE.SphereGeometry(1, 48, 32); g.scale(rx, ry, rz); return g; };
+const shapeFromCommands = cmds => {
+  const s = new THREE.Shape();
+  cmds.forEach(c => c.commandType === 'moveTo' ? s.moveTo(c.x, -c.y) : c.commandType === 'lineTo' ? s.lineTo(c.x, -c.y)
+    : c.commandType === 'cubicTo' ? s.bezierCurveTo(c.control1X, -c.control1Y, c.control2X, -c.control2Y, c.endX, -c.endY) : null);
+  return s;
+};
+
+const build = async p => {
+  const shapes = buildShapes(p), named = names => shapes.filter(s => names.some(n => typeof n === 'string' ? s.name === n : n.test(s.name)));
+  const [faceTex, bodyTex] = await Promise.all([
+    paint(named(['head shading', 'mouth', /freckle/, /blush/, /eye/, /lid/])),
+    paint(named(['belly light'])),
+  ]);
+  const lulu = new THREE.Group(), d = p.threeD, h = p.head;
+
+  // Head: the front view's superellipse, given depth. Every slice keeps the same rounded-square outline.
+  // Underneath it is a mushroom cap: the middle of the underside lifts, so the rim at capLip hangs lowest.
+  const headGeo = new THREE.SphereGeometry(1, 128, 96), hp = headGeo.attributes.position, P = h.roundness;
+  for (let i = 0; i < hp.count; i++) {
+    const x = hp.getX(i), y = hp.getY(i), z = hp.getZ(i), a = Math.atan2(y, x), r = Math.hypot(x, z);
+    const k = 1 / (Math.abs(Math.cos(a)) ** P + Math.abs(Math.sin(a)) ** P) ** (1 / P);
+    const cap = y < 0 && r < d.capLip ? 1 - d.capInset * (1 - r / d.capLip) ** 2 : 1;
+    const X = x * k * h.rx / 100, Y = y * k * h.ry / 100 * (y < 0 ? h.bottomSquash : 1) * cap;
+    // Muzzle: a smooth bump on the front of the lower face, strongest at its centre and gone at its edge.
+    const u = (X * 100 / d.muzzleWidth) ** 2 + ((h.cy - d.muzzleY) / 100 - Y) ** 2 / (d.muzzleHeight / 100) ** 2;
+    const bump = z > 0 && u < 1 ? (1 - u) ** d.muzzleSoftness * Math.sqrt(z) : 0;
+    hp.setXYZ(i, X, Y, z * d.headDepth / 100 + bump * d.muzzlePush / 100);
+  }
+  headGeo.computeVertexNormals();
+  const head = new THREE.Mesh(headGeo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  head.position.set(X3(h.cx), Y3(h.cy), 0);
+  shade(headGeo, head, y => gradientAt(y, h.cy - h.ry, h.cy + h.ry, h.top, h.mid, h.midStop, h.bottom));
+  lulu.add(head, decal(head, faceTex));
+
+  // Torso: the right half of the front outline, spun around the middle and flattened front to back.
+  const t = p.torso, half = t.outline.filter(q => q.x >= p.artboard.mirrorX).sort((a, b) => b.y - a.y);
+  const curve = new THREE.SplineCurve(half.map(q => new THREE.Vector2(Math.max(0.001, (q.x - p.artboard.mirrorX) / 100), Y3(q.y))));
+  const torsoGeo = new THREE.LatheGeometry(curve.getPoints(48), 96);
+  torsoGeo.scale(1, 1, d.torsoDepth);
+  // Belly: the front bulges forward most at the hips' height, fading out above and below.
+  const tp = torsoGeo.attributes.position, ys = t.outline.map(q => Y3(q.y)), yTop = Math.max(...ys), yBottom = Math.min(...ys);
+  const yHips = Y3(t.outline.reduce((a, q) => (q.x > a.x ? q : a)).y);
+  for (let i = 0; i < tp.count; i++) {
+    const y = tp.getY(i), z = tp.getZ(i), s = y > yHips ? (yTop - y) / (yTop - yHips) : (y - yBottom) / (yHips - yBottom);
+    if (z > 0) tp.setZ(i, z * (1 + d.bellyPush * Math.sin(Math.max(0, Math.min(1, s)) * Math.PI / 2)));
+  }
+  torsoGeo.computeVertexNormals();
+  const torso = new THREE.Mesh(torsoGeo, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  torso.position.x = X3(p.artboard.mirrorX);
+  shade(torsoGeo, torso, y => gradientAt(y, t.gradientTop, t.gradientBottom, t.top, t.mid, t.midStop, t.bottom));
+  lulu.add(torso, decal(torso, bodyTex));
+
+  // Neck: a short stem from the top of the torso up into the hollow under the cap, set back from the face
+  // so the front of the cap overhangs it.
+  const neckBottom = Y3(Math.min(...t.outline.map(q => q.y))) - 0.05, neckTop = Y3(h.cy);
+  const neckGeo = new THREE.CylinderGeometry(d.neckWidth / 100, d.neckWidth / 100 * 1.08, neckTop - neckBottom, 64, 1, true);
+  neckGeo.scale(1, 1, d.neckDepth / d.neckWidth);
+  neckGeo.computeVertexNormals();
+  const neck = new THREE.Mesh(neckGeo, solid(d.neckColor));
+  neck.position.set(X3(p.artboard.mirrorX), (neckTop + neckBottom) / 2, -d.neckBack / 100);
+  lulu.add(neck);
+
+  // Arms and feet, mirrored; tilt matches the front view (+ = outer end down).
+  for (const dir of [1, -1]) {
+    const mx = x => dir === 1 ? x : 2 * p.artboard.mirrorX - x;
+    const arm = new THREE.Mesh(ellipsoid(p.arms.rx / 100, p.arms.ry / 100, d.armDepth / 100), solid(p.arms.color));
+    arm.position.set(X3(mx(p.arms.x)), Y3(p.arms.y), 0); arm.rotation.z = THREE.MathUtils.degToRad(dir * p.arms.tilt);
+    const foot = new THREE.Mesh(ellipsoid(p.feet.rx / 100, p.feet.ry / 100, d.footDepth / 100), solid(p.feet.color));
+    foot.position.set(X3(mx(p.feet.x)), Y3(p.feet.y), d.footForward / 100); foot.rotation.z = THREE.MathUtils.degToRad(dir * p.feet.tilt);
+    lulu.add(arm, foot);
+  }
+
+  // Gills: each front-view frond, given thickness and swept back from its root.
+  shapes.filter(s => s.part.endsWith('gill')).forEach(s => {
+    const left = s.part === 'left-gill', f = p.gills.fronds[+s.name.split(' ').pop() - 1];
+    const rootX = left ? f.rootX : 2 * p.artboard.mirrorX - f.rootX;
+    const geo = new THREE.ExtrudeGeometry(shapeFromCommands(s.paths[0].commands), { depth: d.gillThickness, bevelEnabled: true, bevelThickness: d.gillThickness / 2, bevelSize: 1, bevelSegments: 3, curveSegments: 16 });
+    // Colour runs root -> tip like the front view's gill gradient (vertex colours avoid dark texture edges).
+    const gp = geo.attributes.position, colours = new Float32Array(gp.count * 3), g = p.gills;
+    const tipX = left ? f.tipX : 2 * p.artboard.mirrorX - f.tipX, ax = tipX - rootX, ay = f.tipY - f.rootY, len2 = ax * ax + ay * ay;
+    for (let i = 0; i < gp.count; i++) {
+      const t = ((gp.getX(i) - rootX) * ax + (-gp.getY(i) - f.rootY) * ay) / len2;
+      gradientAt(t, 0, 1, g.base, g.mid, g.midStop, g.tip).toArray(colours, i * 3);
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colours, 3));
+    geo.translate(-rootX, f.rootY, -d.gillThickness / 2);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+    mesh.scale.setScalar(0.01);
+    const pivot = new THREE.Group();
+    pivot.position.set(X3(rootX), Y3(f.rootY), -d.gillBack / 100);
+    pivot.rotation.y = THREE.MathUtils.degToRad(left ? -d.gillSweep : d.gillSweep);
+    pivot.add(mesh); lulu.add(pivot);
+  });
+
+  // Ground shadow: a soft disc as wide as the front view's shadow.
+  const g = p.groundShadow, c = document.createElement('canvas'); c.width = c.height = 256;
+  const ctx = c.getContext('2d'), grd = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  const a = parseInt(g.color.slice(1, 3), 16) / 255, rgb = `${parseInt(g.color.slice(3, 5), 16)},${parseInt(g.color.slice(5, 7), 16)},${parseInt(g.color.slice(7, 9), 16)}`;
+  grd.addColorStop(0, `rgba(${rgb},${a})`); grd.addColorStop(0.6, `rgba(${rgb},${a * 0.6})`); grd.addColorStop(1, `rgba(${rgb},0)`);
+  ctx.fillStyle = grd; ctx.fillRect(0, 0, 256, 256);
+  const shadowTex = new THREE.CanvasTexture(c);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(g.rx * 2 / 100, g.rx * 1.4 / 100), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.set(X3(g.cx), Y3(g.cy) + 0.002, 0);
+  lulu.add(shadow);
+
+  key.intensity = Math.PI * d.light;
+  return lulu;
+};
+
+let current = null, pending = 0;
+const render = () => renderer.render(scene, camera);
+const rebuild = async () => {
+  const ticket = ++pending, next = await build(loadParams());
+  if (ticket !== pending) return;
+  if (current) { scene.remove(current); current.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); }); }
+  current = next; scene.add(current); render();
+};
+let timer;
+addEventListener('storage', e => { if (e.key === STORAGE_KEY) { clearTimeout(timer); timer = setTimeout(rebuild, 120); } });
+controls.addEventListener('change', render);
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); render(); });
+rebuild();
+</script>

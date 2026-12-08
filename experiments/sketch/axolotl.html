@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Axolotl pencil sketch</title>
+<style>
+  body { margin: 0; padding: 24px; background: #2a2530; color: #eee6f0; font: 15px/1.45 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 14px; }
+  svg { width: min(900px, 100%); height: auto; display: block; border-radius: 8px; }
+</style>
+<h1>Axolotl: upright, walking towards you</h1>
+<svg id="art" viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<script type="module">
+const NS = 'http://www.w3.org/2000/svg';
+const LEAD = '#3e302c', PAPER = '#fdfbf7';
+const art = document.getElementById('art');
+
+// Seeded random so the sketch is the same on every reload.
+const rand = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(9);
+const f = n => n.toFixed(1);
+
+const probe = document.createElementNS(NS, 'path');
+art.append(probe);
+
+// Point and unit tangent on a path at fraction t; past either end it carries on in a straight line, so strokes can overshoot.
+const pointAt = (len, t) => {
+  const c = Math.min(1, Math.max(0, t));
+  const p = probe.getPointAtLength(c * len), q = probe.getPointAtLength(Math.min(len, c * len + 0.5)), r = probe.getPointAtLength(Math.max(0, c * len - 0.5));
+  const dx = q.x - r.x, dy = q.y - r.y, n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n;
+  const over = (t - c) * len;
+  return { x: p.x + ux * over, y: p.y + uy * over, ux, uy };
+};
+
+// One pencil stroke along part of a path (t0 to t1), shifted sideways by `off`, with a slow wobble, tapering at both ends.
+const stroke = (len, t0, t1, off, w, opacity) => {
+  const steps = Math.max(10, Math.round(((t1 - t0) * len) / 3));
+  const phase = rand() * 6, wob = 0.6 + rand() * 0.8;
+  const L = [], R = [];
+  for (let i = 0; i <= steps; i++) {
+    const s = i / steps, p = pointAt(len, t0 + (t1 - t0) * s);
+    const side = off + Math.sin(phase + s * 5) * wob;
+    const hw = (w / 2) * Math.max(0.1, Math.min(1, s / 0.25, (1 - s) / 0.3));
+    const cx = p.x - p.uy * side, cy = p.y + p.ux * side;
+    L.push(`${f(cx - p.uy * hw)} ${f(cy + p.ux * hw)}`);
+    R.push(`${f(cx + p.uy * hw)} ${f(cy - p.ux * hw)}`);
+  }
+  return `<path d="M${L.join(' L')} L${R.reverse().join(' L')} Z" fill="${LEAD}" opacity="${f(opacity)}"/>`;
+};
+
+// A searched-for line, the way animators rough a contour: several light overlapping strokes,
+// each covering part of the line, slightly off it and overshooting the ends, plus one firmer pass.
+const pencil = (d, { weight = 1.2, passes = 4, spread = 2.2, dark = 0.9 } = {}) => {
+  passes = Math.round(passes * 1.5); spread *= 1.35;
+  probe.setAttribute('d', d);
+  const len = probe.getTotalLength();
+  let out = stroke(len, -0.02 - rand() * 0.04, 1.02 + rand() * 0.04, (rand() - 0.5) * 0.8, weight, dark);
+  for (let k = 1; k < passes; k++) {
+    const span = 0.2 + rand() * 0.5, t0 = -0.06 + rand() * (1.12 - span);
+    out += stroke(len, t0, t0 + span, (rand() - 0.5) * 2 * spread, weight * (0.5 + rand() * 0.5), 0.35 + rand() * 0.35);
+  }
+  return out;
+};
+
+// Light lines: details and construction that stay soft.
+const light = (d, w = 0.8, passes = 2) => pencil(d, { weight: w, passes, spread: 1.4, dark: 0.45 });
+// Accent: a short dark stroke where forms overlap or press on the ground.
+const accent = (d, w = 2.2) => pencil(d, { weight: w, passes: 2, spread: 1, dark: 0.9 });
+
+// A gill branch: a fluffy frond all the way round the stalk, its edge a run of small rounded scallops,
+// widest in the middle and closing at the tip, the way the feathery filaments read from a distance.
+const gill = (stalk, _side = 1, depth = 12) => {
+  probe.setAttribute("d", stalk);
+  const len = probe.getTotalLength(), n = 8;
+  const ring = [];
+  for (const s of [1, -1]) {
+    const list = [];
+    for (let i = 0; i <= n; i++) {
+      const t = 0.15 + 0.85 * (i / n), p = probe.getPointAtLength(t * len), q = probe.getPointAtLength(Math.min(len, t * len + 1)), r0 = probe.getPointAtLength(Math.max(0, t * len - 1));
+      const dx = q.x - r0.x, dy = q.y - r0.y, m = Math.hypot(dx, dy) || 1, nx = -dy / m, ny = dx / m;
+      const r = depth * Math.sin(Math.PI * Math.min(1, (t - 0.1) / 0.92)) ** 0.6;
+      list.push({ x: p.x + nx * r * s, y: p.y + ny * r * s, nx: nx * s, ny: ny * s });
+    }
+    ring.push(s === 1 ? list : list.reverse());
+  }
+  const pts = [...ring[0], ...ring[1]];
+  let d = `M${f(pts[0].x)} ${f(pts[0].y)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], bulge = depth * 0.45 * (0.8 + rand() * 0.4);
+    const nx = (a.nx + b.nx) / 2, ny = (a.ny + b.ny) / 2;
+    d += ` Q${f((a.x + b.x) / 2 + nx * bulge)} ${f((a.y + b.y) / 2 + ny * bulge)} ${f(b.x)} ${f(b.y)}`;
+  }
+  return light(stalk, 1, 2) + pencil(d, { weight: 1.2, passes: 3, spread: 1.4, dark: 0.8 });
+};
+
+// ---- A plain axolotl, upright, walking towards us mid-step; one tall bean-shaped body with no neck ----
+const toes = (list, r = 3.5) => list.map(([x, y]) => pencil(`M${x - r} ${y} C${x - r} ${y + r * 1.4} ${x + r} ${y + r * 1.4} ${x + r} ${y}`, { weight: 1.2, passes: 2, dark: 0.75 }));
+// One continuous body: the head flows straight into the body with no neck, widening towards the bottom.
+const BODY = 'M300 100 C350 100 388 128 392 180 C396 240 406 320 406 370 C406 410 372 432 300 434 C228 432 194 410 194 370 C194 320 204 240 208 180 C212 128 250 100 300 100 Z';
+const parts = [
+  // Whole figure leans a little into the step.
+  '<g transform="rotate(-3 300 320)">',
+  // Tail behind her, thick and resting out to the right, with a soft fin along the top.
+  pencil('M380 376 C420 386 454 406 472 436 C480 450 476 464 464 462', { weight: 1.9, passes: 4 }),
+  pencil('M388 404 C416 414 440 428 454 448 C460 456 462 460 464 462', { weight: 1.8, passes: 3 }),
+  light('M376 362 C424 368 470 396 490 434 C498 452 490 468 472 468', 0.9, 3),
+  // Gills: three each side, fanning out from the upper sides.
+  gill('M214 136 C196 110 184 90 172 70', 1, 15), gill('M206 160 C178 152 152 152 126 156', 1, 15), gill('M206 186 C182 194 162 206 144 224', -1, 14),
+  gill('M386 136 C404 110 416 90 428 70', -1, 15), gill('M394 160 C422 152 448 152 474 156', -1, 15), gill('M394 186 C418 194 438 206 456 224', 1, 14),
+  // Body: paper, then the outline: round top, long sides widening downward, heavy along the bottom.
+  `<path d="${BODY}" fill="${PAPER}"/>`,
+  pencil('M208 182 C212 128 250 100 300 100 C350 100 388 128 392 182', { weight: 2, passes: 5 }),
+  pencil('M208 180 C204 240 194 320 194 370 C194 404 220 426 268 432', { weight: 2.2, passes: 5 }),
+  pencil('M392 180 C396 240 406 320 406 370 C406 404 380 426 332 432', { weight: 2.2, passes: 5 }),
+  pencil('M266 432 C286 435 314 435 334 432', { weight: 2.4, passes: 3 }),
+  // A soft line marking the lighter belly.
+  light('M256 262 C240 312 244 368 266 392 C282 408 318 408 334 392 C356 368 360 312 344 262', 0.8, 2),
+  // Face, high on the front: small wide-set eyes and a real axolotl's wide, gently upturned mouth.
+  `<ellipse cx="250" cy="160" rx="5" ry="6" fill="${LEAD}"/><ellipse cx="350" cy="160" rx="5" ry="6" fill="${LEAD}"/>`,
+  pencil('M228 196 C252 220 348 220 372 196', { weight: 1.6, passes: 3 }),
+  // Left leg planted, short and stubby, with a round foot and toes.
+  pencil('M258 426 C252 444 252 458 256 470', { weight: 2.2, passes: 3 }), pencil('M298 430 C300 446 300 458 296 470', { weight: 2.2, passes: 3 }),
+  pencil('M248 470 C240 490 306 492 302 470', { weight: 2.4, passes: 3 }),
+  ...toes([[254, 486], [266, 490], [280, 490], [293, 487]], 4),
+  // Right leg lifted mid-step, knee forward, foot raised.
+  pencil('M316 430 C326 444 338 452 350 458', { weight: 2.2, passes: 3 }), pencil('M354 420 C362 432 372 440 384 446', { weight: 2.2, passes: 3 }),
+  pencil('M346 460 C354 478 394 470 384 446', { weight: 2.4, passes: 3 }),
+  ...toes([[354, 474], [365, 475], [376, 471], [384, 463]], 3.6),
+  // Stubby arms swinging opposite the legs: left arm forward, right arm back.
+  pencil('M204 250 C182 258 168 274 164 292', { weight: 2.2, passes: 3 }), pencil('M202 286 C194 290 188 296 186 304', { weight: 2.2, passes: 3 }),
+  pencil('M164 292 C154 310 186 318 186 304', { weight: 2.3, passes: 3 }), ...toes([[164, 308], [173, 312], [182, 311]], 3.4),
+  pencil('M396 250 C418 258 432 274 436 292', { weight: 2.2, passes: 3 }), pencil('M400 286 C408 290 412 296 414 304', { weight: 2.2, passes: 3 }),
+  pencil('M414 304 C416 320 446 312 436 292', { weight: 2.3, passes: 3 }), ...toes([[420, 316], [429, 316], [437, 309]], 3.2),
+  // Dark accents where the body presses down onto the legs and where the planted foot meets the ground.
+  accent('M240 424 C256 432 280 434 298 432', 2), accent('M254 484 C268 496 292 496 302 480', 2),
+  '</g>',
+  // Ground: loose shadow strokes under her.
+  ...['M200 504 C260 512 340 510 400 500', 'M420 484 C450 486 480 480 500 472'].map(d => light(d, 0.9, 2)),
+];
+
+art.innerHTML = `
+<defs>
+  <!-- Graphite grain: breaks the strokes up slightly, like pencil on paper. -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.1" result="tooth"/>
+    <feComposite in="SourceGraphic" in2="tooth" operator="in"/>
+  </filter>
+</defs>
+<rect width="600" height="520" fill="${PAPER}"/>
+<g filter="url(#grain)">${parts.join('')}</g>
+`;
+</script>
+</html>

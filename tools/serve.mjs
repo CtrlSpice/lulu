@@ -1,5 +1,5 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
-const root = process.argv[2]; const types = { '.html': 'text/html', '.png': 'image/png', '.json': 'application/json' };
+const root = process.argv[2]; const types = { '.html': 'text/html', '.png': 'image/png', '.json': 'application/json', '.js': 'text/javascript', '.mjs': 'text/javascript' };
 http.createServer((req, res) => {
   const p = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(root)) { res.writeHead(403).end(); return; }

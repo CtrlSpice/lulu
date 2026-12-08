@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="520" viewBox="0 0 640 520" role="img" aria-labelledby="title description">
+  <title id="title">Lulu: Madoromi still draft</title>
+  <desc id="description">A soft-pink blob axolotl with rounded gills, a curled swimming tail, dreamy purple eyes, and a small mischievous smile.</desc>
+  <defs>
+    <!-- Pink: syun-gyo and hana-ikada ramps. Purple: murasaki-shikibu and the viewer's interface palette. -->
+    <linearGradient id="body-ink" gradientUnits="userSpaceOnUse" x1="285" y1="183" x2="350" y2="387">
+      <stop offset="0" stop-color="#ffe5f5"/>
+      <stop offset="0.48" stop-color="#eecbda"/>
+      <stop offset="1" stop-color="#d4a5ba"/>
+    </linearGradient>
+    <linearGradient id="gill-ink" gradientUnits="userSpaceOnUse" x1="158" y1="207" x2="235" y2="284">
+      <stop offset="0" stop-color="#eecbda"/>
+      <stop offset="0.52" stop-color="#d4a5ba"/>
+      <stop offset="1" stop-color="#b97f99"/>
+    </linearGradient>
+    <linearGradient id="tail-ink" gradientUnits="userSpaceOnUse" x1="119" y1="269" x2="214" y2="365">
+      <stop offset="0" stop-color="#eecbda"/>
+      <stop offset="0.5" stop-color="#d4a5ba"/>
+      <stop offset="1" stop-color="#b97f99"/>
+    </linearGradient>
+    <linearGradient id="eye-rim-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4a5ba"/>
+      <stop offset="1" stop-color="#b97f99"/>
+    </linearGradient>
+    <linearGradient id="eye-field-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1d6ff"/>
+      <stop offset="1" stop-color="#caace5"/>
+    </linearGradient>
+    <linearGradient id="eye-depth-ink" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#caace5"/>
+      <stop offset="0.43" stop-color="#694d80"/>
+      <stop offset="1" stop-color="#2b0f1d"/>
+    </linearGradient>
+    <linearGradient id="lid-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eecbda"/>
+      <stop offset="1" stop-color="#d4a5ba"/>
+    </linearGradient>
+    <linearGradient id="hand-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eecbda"/>
+      <stop offset="1" stop-color="#d4a5ba"/>
+    </linearGradient>
+  </defs>
+  <g id="tail">
+    <path id="swimming-tail" fill="url(#tail-ink)" d="M239 333 C209 343 177 341 159 326 C131 304 130 277 113 257 C105 247 98 250 100 265 C102 292 91 310 106 330 C127 362 173 373 228 360 C247 356 254 345 239 333 Z"/>
+    <path id="tail-fin-fold" fill="#eecbda" d="M110 271 C116 297 119 318 144 336 C162 349 188 355 211 354 C174 357 147 350 129 335 C113 321 111 296 110 271 Z"/>
+  </g>
+  <g id="left-gills">
+    <path id="left-gill-fan" fill="url(#gill-ink)" d="M235 235 C216 211 204 190 185 185 C176 183 170 189 176 197 C163 194 155 200 162 210 C149 210 146 219 158 225 C168 235 186 239 199 247 C181 242 166 236 151 240 C136 243 134 251 145 257 C132 263 139 273 151 272 C143 282 150 289 164 284 C180 276 191 269 207 269 C193 274 176 279 169 289 C158 302 162 310 174 308 C172 321 183 325 191 316 C195 327 206 323 208 311 C218 292 229 280 239 271 Z"/>
+    <path id="left-gill-fold" fill="#b97f99" fill-opacity="0.45" d="M223 251 C206 229 194 215 178 207 C192 220 199 235 203 247 C211 251 217 253 223 251 Z M225 263 C203 253 182 251 160 255 C182 255 201 260 217 270 Z M228 271 C209 282 191 297 183 311 C197 297 215 286 232 281 Z"/>
+  </g>
+  <g id="right-gills" transform="translate(657 -8) scale(-1 1)">
+    <path id="right-gill-fan" fill="url(#gill-ink)" d="M235 235 C216 211 204 190 185 185 C176 183 170 189 176 197 C163 194 155 200 162 210 C149 210 146 219 158 225 C168 235 186 239 199 247 C181 242 166 236 151 240 C136 243 134 251 145 257 C132 263 139 273 151 272 C143 282 150 289 164 284 C180 276 191 269 207 269 C193 274 176 279 169 289 C158 302 162 310 174 308 C172 321 183 325 191 316 C195 327 206 323 208 311 C218 292 229 280 239 271 Z"/>
+    <path id="right-gill-fold" fill="#b97f99" fill-opacity="0.45" d="M223 251 C206 229 194 215 178 207 C192 220 199 235 203 247 C211 251 217 253 223 251 Z M225 263 C203 253 182 251 160 255 C182 255 201 260 217 270 Z M228 271 C209 282 191 297 183 311 C197 297 215 286 232 281 Z"/>
+  </g>
+  <g id="body">
+    <path id="soft-blob" fill="url(#body-ink)" d="M217 320 C213 294 216 246 239 219 C258 193 295 183 329 185 C372 175 414 195 435 222 C456 249 469 287 466 320 C481 330 479 351 457 363 C431 380 394 383 348 382 C305 389 266 382 236 371 C217 364 199 349 204 336 C207 329 212 324 217 320 Z"/>
+    <path id="belly-light" fill="#eecbda" fill-opacity="0.4" d="M247 345 C272 355 305 360 340 357 C386 354 421 343 449 323 C445 350 407 369 347 371 C302 375 265 362 247 345 Z"/>
+  </g>
+  <g id="eyes">
+    <g id="left-eye">
+      <ellipse id="left-eye-rim" cx="287" cy="270" rx="47" ry="55" fill="url(#eye-rim-ink)"/>
+      <ellipse id="left-eye-field" cx="287" cy="268" rx="43" ry="51" fill="url(#eye-field-ink)"/>
+      <ellipse id="left-eye-dark" cx="296" cy="270" rx="33" ry="43" fill="#2b0f1d"/>
+      <ellipse id="left-eye-colour" cx="296" cy="267" rx="29" ry="37" fill="url(#eye-depth-ink)"/>
+      <ellipse id="left-eye-main-glint" cx="283" cy="249" rx="8" ry="10" fill="#ffe5f5"/>
+      <circle id="left-eye-small-glint" cx="308" cy="285" r="3" fill="#eecbda"/>
+      <path id="left-relaxed-lid" fill="url(#lid-ink)" d="M240 270 C240 240 254 217 283 215 C307 212 326 229 333 252 C307 236 274 240 240 270 Z"/>
+      <path id="left-lid-edge" fill="none" stroke="#b97f99" stroke-width="2.5" stroke-linecap="round" d="M242 269 C273 242 307 237 331 252"/>
+    </g>
+    <g id="right-eye">
+      <ellipse id="right-eye-rim" cx="382" cy="260" rx="46" ry="54" fill="url(#eye-rim-ink)"/>
+      <ellipse id="right-eye-field" cx="382" cy="258" rx="42" ry="50" fill="url(#eye-field-ink)"/>
+      <ellipse id="right-eye-dark" cx="391" cy="260" rx="32" ry="42" fill="#2b0f1d"/>
+      <ellipse id="right-eye-colour" cx="391" cy="257" rx="28" ry="36" fill="url(#eye-depth-ink)"/>
+      <ellipse id="right-eye-main-glint" cx="378" cy="239" rx="7.5" ry="9.5" fill="#ffe5f5"/>
+      <circle id="right-eye-small-glint" cx="403" cy="275" r="3" fill="#eecbda"/>
+      <path id="right-relaxed-lid" fill="url(#lid-ink)" d="M336 257 C336 227 352 207 378 206 C405 203 424 223 428 247 C402 233 370 235 336 257 Z"/>
+      <path id="right-lid-edge" fill="none" stroke="#b97f99" stroke-width="2.5" stroke-linecap="round" d="M338 256 C369 236 402 234 426 247"/>
+    </g>
+  </g>
+  <g id="face">
+    <ellipse id="left-cheek" cx="253" cy="326" rx="13" ry="5" fill="#b97f99" fill-opacity="0.34"/>
+    <ellipse id="right-cheek" cx="423" cy="315" rx="12" ry="5" fill="#b97f99" fill-opacity="0.34"/>
+    <circle id="left-freckle-outer" cx="242" cy="311" r="2.3" fill="#945770" fill-opacity="0.65"/>
+    <circle id="left-freckle-inner" cx="252" cy="315" r="1.9" fill="#945770" fill-opacity="0.65"/>
+    <circle id="right-freckle-inner" cx="426" cy="301" r="1.9" fill="#945770" fill-opacity="0.65"/>
+    <circle id="right-freckle-outer" cx="436" cy="304" r="2.3" fill="#945770" fill-opacity="0.65"/>
+    <path id="axolotl-smile" fill="none" stroke="#673d34" stroke-width="3.4" stroke-linecap="round" d="M294 331 C310 342 330 342 343 335 C354 341 375 333 387 320"/>
+    <path id="smile-corner" fill="none" stroke="#673d34" stroke-width="2.6" stroke-linecap="round" d="M384 316 C388 319 390 324 389 328"/>
+  </g>
+  <g id="front-flippers">
+    <path id="left-flipper" fill="url(#hand-ink)" d="M242 350 C251 349 260 359 264 370 C268 381 263 386 255 382 C244 379 234 369 234 360 C234 354 237 351 242 350 Z"/>
+    <path id="right-flipper" fill="url(#hand-ink)" d="M417 343 C408 343 402 355 400 367 C397 378 403 382 410 378 C422 372 429 361 427 352 C426 346 422 343 417 343 Z"/>
+  </g>
+</svg>

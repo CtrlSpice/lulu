@@ -12,6 +12,7 @@ Then open in the browser pane:
 
 - Editor (front, side, back): http://127.0.0.1:4789/views.html
 - Progress graph: http://127.0.0.1:4789/history/graph.html
+- Lulu Blob controls: http://127.0.0.1:4789/smooth.html (sliders for every blob setting; "Send to Rive" rebuilds the "Lulu Blob" artboard while the Rive desktop app is open)
 
 The editor paints in memory only. Claude reads the paint from the page and writes it into `views/*.txt`; reloading the page before that throws the paint away.
 
