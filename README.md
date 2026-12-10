@@ -14,9 +14,11 @@ Canonical pixel-art model sheets, animations, and reference assets for Lulu the 
 | --- | --- | --- | --- |
 | ![Skeptical head-cock and slow deadpan blink](studio/quad/reactions/lulu-skeptical-loop.gif) | ![Puppy play-bow happy tail wag](studio/quad/reactions/lulu-play-bow-loop.gif) | ![Startled alert jump-settle](studio/quad/reactions/lulu-startled-loop.gif) | ![Joyful happy bounce](studio/quad/reactions/lulu-joy-loop.gif) |
 
-| Chequered flag (`8 fps`) | Non-Binary Pride flag (`8 fps`) |
-| --- | --- |
-| ![Six-frame waving chequered flag loop](studio/quad/flags/lulu-flag-checkered-loop.gif) | ![Six-frame waving Non-Binary Pride flag loop](studio/quad/flags/lulu-flag-nonbinary-loop.gif) |
+| Chequered flag (`8 fps`) | Non-Binary Pride (`8 fps`) | Progress Pride (`8 fps`) | Rainbow Pride (`8 fps`) |
+| --- | --- | --- | --- |
+| ![Six-frame waving chequered flag loop](flags/checkered/lulu-checkered.gif) | ![Six-frame waving Non-Binary Pride flag loop](flags/nonbinary/lulu-nonbinary.gif) | ![Six-frame waving Progress Pride flag loop](flags/progress/lulu-progress.gif) | ![Six-frame waving Rainbow Pride flag loop](flags/rainbow/lulu-rainbow.gif) |
+
+Browse and download all eleven transparent flags in the [waving flags gallery](flags/README.md).
 
 ## Studio layout
 
@@ -26,7 +28,7 @@ Canonical pixel-art model sheets, animations, and reference assets for Lulu the 
   - `keys/`: two-frame key pose tests and idle loops for walk, curled nap, and telescope.
   - `walk/`: four-frame pass-through quadruped walk cycle (`walk-0.png` through `walk-3.png`, `lulu-walk-cycle-sheet.png`, and `lulu-walk-cycle.gif`).
   - `reactions/`: four-frame reaction and secondary motion loops for skeptical head-cock, puppy play-bow tail wag, startled alert jump-settle, and joyful happy bounce.
-  - `flags/`: six-frame `80x64` waving flag loops and sheets for the F1 chequered flag and Non-Binary Pride flag.
+- `flags/`: self-serve folders for all eleven waving flags (`checkered`, `nonbinary`, `rainbow`, `progress`, `trans`, `lesbian`, `bisexual`, `pansexual`, `asexual`, `aromantic`, and `intersex`), each with a transparent `lulu-<name>.gif`, static PNGs, sheets, and individual frames documented in [flags/README.md](flags/README.md).
 - `studio/otel-desktop-viewer/`: canonical `64x64` and `1024x1024` (`16x` nearest-neighbour) telescope-peering Lulu sprites and `1.5 fps` loop saved for `otel-desktop-viewer`.
 - `studio/friends/`: stashed friend hero sprites (`kimi/kimi-hero.png` and `neon/neon-hero.png`) for future companion scenes.
 - `studio/experiments/`: early four-legged concept and Spider-Verse style exploration.
