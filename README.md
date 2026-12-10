@@ -1,12 +1,31 @@
 # Lulu pixel lab
 
-Canonical pixel-art references and animation tooling for Lulu the axolotl.
+Canonical pixel-art model sheets, animations, and reference assets for Lulu the four-legged axolotl mascot on a `64x64` grid, previewed across Madoromi Night (`#1f1d2e`) and Madoromi Day (`#faf4ed`).
 
-## Layout
+![Master showcase of four-legged Lulu turnaround views, facial expressions, attitude poses, and OTel telescope sprite](studio/quad/lulu-master-showcase.png)
 
-- `references/32px/`: original 32 px front, side, and back grids and preview sheet.
-- `references/48px/`: shaded 48 px front, side, and back grids, 32 px vs 48 px comparison, and 16-angle turnaround.
-- `references/motion/`: earlier idle, breathing, walk, and telescope motion references.
+## Animation loops
+
+| Walk cycle (`6 fps`) | Curled nap (`0.75 fps`) | OTel telescope (`1.5 fps`) |
+| --- | --- | --- |
+| ![Four-frame quadruped walk cycle](studio/quad/walk/lulu-walk-cycle.gif) | ![Two-frame curled nap loop with breathing swell and zed bubble](studio/quad/keys/lulu-nap-key-test.gif) | ![Two-frame telescope loop with lens glint and tail-tip wag](studio/otel-desktop-viewer/lulu-telescope-preview.gif) |
+
+| Skeptical head-cock (`2.7 s`) | Puppy play-bow wag (`6 fps`) | Startled alert (`2.2 s`) | Joyful bounce (`0.6 s`) |
+| --- | --- | --- | --- |
+| ![Skeptical head-cock and slow deadpan blink](studio/quad/reactions/lulu-skeptical-loop.gif) | ![Puppy play-bow happy tail wag](studio/quad/reactions/lulu-play-bow-loop.gif) | ![Startled alert jump-settle](studio/quad/reactions/lulu-startled-loop.gif) | ![Joyful happy bounce](studio/quad/reactions/lulu-joy-loop.gif) |
+
+## Studio layout
+
+- `studio/quad/`: four-legged `64x64` turnaround (`quad-turnaround-sheet.png`), sitting poses, master showcase (`lulu-master-showcase.png`), and animation subdirectories:
+  - `expressions/`: six core facial expressions and `lulu-expression-sheet.png`.
+  - `poses/`: six attitude and prop poses and `lulu-pose-sheet.png`.
+  - `keys/`: two-frame key pose tests and idle loops for walk, curled nap, and telescope.
+  - `walk/`: four-frame pass-through quadruped walk cycle (`walk-0.png` through `walk-3.png`, `lulu-walk-cycle-sheet.png`, and `lulu-walk-cycle.gif`).
+  - `reactions/`: four-frame reaction and secondary motion loops for skeptical head-cock, puppy play-bow tail wag, startled alert jump-settle, and joyful happy bounce.
+- `studio/otel-desktop-viewer/`: canonical `64x64` and `1024x1024` (`16x` nearest-neighbour) telescope-peering Lulu sprites and `1.5 fps` loop saved for `otel-desktop-viewer`.
+- `studio/friends/`: stashed friend hero sprites (`kimi/kimi-hero.png` and `neon/neon-hero.png`) for future companion scenes.
+- `studio/experiments/`: early four-legged concept and Spider-Verse style exploration.
+- `references/`: earlier `32px/`, `48px/`, and `motion/` reference grids.
 - `tools/`: PNG and GIF renderers (`render.mjs` and `gif.mjs`) for letter-grid sprites.
 
 ## Archive
