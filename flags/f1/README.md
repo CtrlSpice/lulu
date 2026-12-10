@@ -1,10 +1,8 @@
-# Lulu F1 marshal flags
+# Lulu F1 flags
 
-Self-serve transparent waving FIA F1 marshal flags pairing each race signal with a matching Lulu expression (`320x256` transparent animated GIFs at `4x` crisp pixels, `16x` and `80x64` transparent static PNGs, sheets, preview cards, and frames).
+Self-serve transparent waving F1 flags pairing nine FIA marshal signals and the chequered finish flag with matching Lulu expressions (`320x256` transparent animated GIFs at `4x` crisp pixels, `16x` and `80x64` transparent static PNGs, sheets, preview cards, and frames).
 
-![Overview of all nine F1 marshal flags paired with Lulu facial expressions on Madoromi Night and Day](lulu-f1-flags-overview.png)
-
-Looking for the chequered finish flag? Grab [lulu-checkered.gif](../checkered/lulu-checkered.gif) in the [checkered flag folder](../checkered/).
+![Overview of all ten F1 flags paired with Lulu facial expressions on Madoromi Night and Day](lulu-f1-flags-overview.png)
 
 ## Quick download gallery
 
@@ -19,3 +17,4 @@ Looking for the chequered finish flag? Grab [lulu-checkered.gif](../checkered/lu
 | Black and white | Track limits warning (stern deadpan warning) | ![Lulu waving F1 black and white diagonal flag](black-white/lulu-f1-black-white.gif) | [GIF](black-white/lulu-f1-black-white.gif) | [PNG](black-white/lulu-f1-black-white.png) | [80x64](black-white/lulu-f1-black-white-80x64.png) | [files](black-white/) |
 | Black | Disqualified (furrowed angry frown) | ![Lulu waving F1 black flag](black/lulu-f1-black.gif) | [GIF](black/lulu-f1-black.gif) | [PNG](black/lulu-f1-black.png) | [80x64](black/lulu-f1-black-80x64.png) | [files](black/) |
 | White | Slow vehicle ahead (calm unhurried blink) | ![Lulu waving F1 white flag](white/lulu-f1-white.gif) | [GIF](white/lulu-f1-white.gif) | [PNG](white/lulu-f1-white.png) | [80x64](white/lulu-f1-white-80x64.png) | [files](white/) |
+| Chequered | Finish line (happy chequered wave) | ![Lulu waving F1 chequered flag](checkered/lulu-checkered.gif) | [GIF](checkered/lulu-checkered.gif) | [PNG](checkered/lulu-checkered.png) | [80x64](checkered/lulu-checkered-80x64.png) | [files](checkered/) |
