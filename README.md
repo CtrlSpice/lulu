@@ -1,33 +1,33 @@
 # Lulu pixel lab
 
-Pixel-art Lulu (and later Lulu's dad), drawn as letter grids: palette lines (`o=#7e3a5c`) followed by one line of letters per pixel row, `.` for empty.
+Canonical pixel-art model sheets, animations, and reference assets for Lulu the four-legged axolotl mascot on a `64x64` grid, previewed across Madoromi Night (`#1f1d2e`) and Madoromi Day (`#faf4ed`).
 
-## Start
+![Master showcase of four-legged Lulu turnaround views, facial expressions, attitude poses, and OTel telescope sprite](studio/quad/lulu-master-showcase.png)
 
-```
-node tools/serve.mjs "$PWD"
-```
+## Animation loops
 
-Then open in the browser pane:
+| Walk cycle (`6 fps`) | Curled nap (`0.75 fps`) | OTel telescope (`1.5 fps`) |
+| --- | --- | --- |
+| ![Four-frame quadruped walk cycle](studio/quad/walk/lulu-walk-cycle.gif) | ![Two-frame curled nap loop with breathing swell and zed bubble](studio/quad/keys/lulu-nap-key-test.gif) | ![Two-frame telescope loop with lens glint and tail-tip wag](studio/otel-desktop-viewer/lulu-telescope-preview.gif) |
 
-- Editor (front, side, back): http://127.0.0.1:4789/views.html
-- Progress graph: http://127.0.0.1:4789/history/graph.html
+| Skeptical head-cock (`2.7 s`) | Puppy play-bow wag (`6 fps`) | Startled alert (`2.2 s`) | Joyful bounce (`0.6 s`) |
+| --- | --- | --- | --- |
+| ![Skeptical head-cock and slow deadpan blink](studio/quad/reactions/lulu-skeptical-loop.gif) | ![Puppy play-bow happy tail wag](studio/quad/reactions/lulu-play-bow-loop.gif) | ![Startled alert jump-settle](studio/quad/reactions/lulu-startled-loop.gif) | ![Joyful happy bounce](studio/quad/reactions/lulu-joy-loop.gif) |
 
-The editor paints in memory only. Claude reads the paint from the page and writes it into `views/*.txt`; reloading the page before that throws the paint away.
+## Studio layout
 
-## Where things live
+- `studio/quad/`: four-legged `64x64` turnaround (`quad-turnaround-sheet.png`), sitting poses, master showcase (`lulu-master-showcase.png`), and animation subdirectories:
+  - `expressions/`: six core facial expressions and `lulu-expression-sheet.png`.
+  - `poses/`: six attitude and prop poses and `lulu-pose-sheet.png`.
+  - `keys/`: two-frame key pose tests and idle loops for walk, curled nap, and telescope.
+  - `walk/`: four-frame pass-through quadruped walk cycle (`walk-0.png` through `walk-3.png`, `lulu-walk-cycle-sheet.png`, and `lulu-walk-cycle.gif`).
+  - `reactions/`: four-frame reaction and secondary motion loops for skeptical head-cock, puppy play-bow tail wag, startled alert jump-settle, and joyful happy bounce.
+- `studio/otel-desktop-viewer/`: canonical `64x64` and `1024x1024` (`16x` nearest-neighbour) telescope-peering Lulu sprites and `1.5 fps` loop saved for `otel-desktop-viewer`.
+- `studio/friends/`: stashed friend hero sprites (`kimi/kimi-hero.png` and `neon/neon-hero.png`) for future companion scenes.
+- `studio/experiments/`: early four-legged concept and Spider-Verse style exploration.
+- `references/`: earlier `32px/`, `48px/`, and `motion/` reference grids.
+- `tools/`: PNG and GIF renderers (`render.mjs` and `gif.mjs`) for letter-grid sprites.
 
-- `views/front.txt`, `views/side.txt`, `views/back.txt`: the current Lulu.
-- `checkpoints/`: numbered save points (`20-freckle-fix/` and so on).
-- `versions/`: the version before every change, for undo.
-- `history/steps.js`: the progress graph data. One row per decision, oldest first; add new rows at the end. `K` = kept, `X` = rejected, `P` = just playing, `['tool', name, note]` = a new tool.
-- `characters/lulus-dad/`: ideas saved for Lulu's dad.
-- `tools/`: the local server, PNG renderers and the graph page builder.
+## Archive
 
-## Publish the graph
-
-```
-node tools/build-graph-page.mjs
-```
-
-This writes `history/lulu-warts-and-all.html` with all the art embedded; Claude republishes it to the same Artifact link (https://claude.ai/artifact/9Ub2sUQi7PmnzUS2gpV8Qz).
+All earlier experiments, checkpoints, and scratch scripts are preserved on the `pre-cleanup-archive` git tag.
