@@ -18,3 +18,9 @@ Nine standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Madorom
 | Luna | OpenAI GPT Luna tier | ![Luna moon pixel sprite](luna/luna-hero.png) | [1024x1024](luna/luna-hero.png) | [64x64](luna/luna-hero-64x64.png) | [files](luna/) |
 | Terra | OpenAI GPT Terra tier | ![Terra Earth pixel sprite](terra/terra-hero.png) | [1024x1024](terra/terra-hero.png) | [64x64](terra/terra-hero-64x64.png) | [files](terra/) |
 | Sol | OpenAI GPT Sol tier | ![Sol sun pixel sprite](sol/sol-hero.png) | [1024x1024](sol/sol-hero.png) | [64x64](sol/sol-hero-64x64.png) | [files](sol/) |
+
+## Friend animations
+
+| Animation | Preview | Transparent GIF | Night & Day preview | Storyboard | Frames |
+| --- | --- | --- | --- | --- | --- |
+| Lulu & Clawd telescope lift (`96x64`, `1 fps`) | ![Four-pose loop of Lulu hoisting Clawd to the telescope](clawd/telescope/lulu-clawd-telescope.gif) | [384x256 GIF](clawd/telescope/lulu-clawd-telescope.gif) | [Night & Day GIF](clawd/telescope/lulu-clawd-telescope-preview.gif) | [Pose sheet](clawd/telescope/lulu-clawd-telescope-sheet.png) | [files](clawd/telescope/frames/) |
