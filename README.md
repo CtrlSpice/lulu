@@ -6,9 +6,9 @@ Canonical pixel-art model sheets, animations, and reference assets for Lulu the 
 
 ## Animation loops
 
-| Walk cycle (`6 fps`) | Curled nap (`0.75 fps`) | OTel telescope (`1.5 fps`) |
-| --- | --- | --- |
-| ![Four-frame quadruped walk cycle](studio/quad/walk/lulu-walk-cycle.gif) | ![Two-frame curled nap loop with breathing swell and zed bubble](studio/quad/keys/lulu-nap-key-test.gif) | ![Two-frame telescope loop with lens glint and tail-tip wag](studio/otel-desktop-viewer/lulu-telescope-preview.gif) |
+| Walk cycle (`6 fps`) | Curled nap (`0.75 fps`) | OTel telescope (`1.5 fps`) | Lulu & Clawd telescope lift (`1 fps`) |
+| --- | --- | --- | --- |
+| ![Four-frame quadruped walk cycle](studio/quad/walk/lulu-walk-cycle.gif) | ![Two-frame curled nap loop with breathing swell and zed bubble](studio/quad/keys/lulu-nap-key-test.gif) | ![Two-frame telescope loop with lens glint and tail-tip wag](studio/otel-desktop-viewer/lulu-telescope-preview.gif) | ![Four-pose loop of Lulu hoisting Clawd up to peek through the telescope](studio/friends/clawd/telescope/lulu-clawd-telescope.gif) |
 
 | Skeptical head-cock (`2.7 s`) | Puppy play-bow wag (`6 fps`) | Startled alert (`2.2 s`) | Joyful bounce (`0.6 s`) |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Browse and download all ten Pride flags in the [waving flags gallery](flags/READ
   - `reactions/`: four-frame reaction and secondary motion loops for skeptical head-cock, puppy play-bow tail wag, startled alert jump-settle, and joyful happy bounce.
 - `flags/`: self-serve folders for ten Pride waving flags (`nonbinary`, `rainbow`, `progress`, `trans`, `lesbian`, `bisexual`, `pansexual`, `asexual`, `aromantic`, and `intersex`) in [flags/README.md](flags/README.md), plus ten F1 flags in [flags/f1/README.md](flags/f1/README.md).
 - `studio/otel-desktop-viewer/`: canonical `64x64` and `1024x1024` (`16x` nearest-neighbour) telescope-peering Lulu sprites and `1.5 fps` loop saved for `otel-desktop-viewer`.
-- `studio/friends/`: `64x64` and `1024x1024` hero sprites for nine AI model friends (`clawd`, `deepseek`, `qwen`, `minimax`, `nanobanana`, `kimi/kimi-ball-hero.png` plus Kimi in his Mercedes F1 car at `kimi/kimi-hero.png`, `luna`, `terra`, and `sol`) documented in [studio/friends/README.md](studio/friends/README.md).
+- `studio/friends/`: `64x64` and `1024x1024` hero sprites for nine AI model friends (`clawd`, `deepseek`, `qwen`, `minimax`, `nanobanana`, `kimi/kimi-ball-hero.png` plus Kimi in his Mercedes F1 car at `kimi/kimi-hero.png`, `luna`, `terra`, and `sol`), plus friend animations such as `clawd/telescope/`, documented in [studio/friends/README.md](studio/friends/README.md).
 - `studio/experiments/`: early four-legged concept and Spider-Verse style exploration.
 - `references/`: earlier `32px/`, `48px/`, and `motion/` reference grids.
 - `tools/`: PNG and GIF renderers (`render.mjs` and `gif.mjs`) for letter-grid sprites.
