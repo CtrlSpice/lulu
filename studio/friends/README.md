@@ -1,8 +1,8 @@
 # Lulu AI model friends
 
-Nine standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Madoromi style (`16x` transparent `1024x1024` heroes and native `64x64` transparent PNGs), plus Kimi in his Mercedes F1 car.
+Thirteen standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Madoromi style (`16x` transparent `1024x1024` heroes and native `64x64` transparent PNGs), plus Kimi in his Mercedes F1 car.
 
-![Overview of all nine standalone AI model friend sprites on Madoromi Night and Day](lulu-friends-overview.png)
+![Overview of all thirteen standalone AI model friend sprites on Madoromi Night and Day](lulu-friends-overview.png)
 
 ## Quick download gallery
 
@@ -12,12 +12,26 @@ Nine standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Madorom
 | DeepSeek | DeepSeek official blue whale | ![DeepSeek whale pixel sprite](deepseek/deepseek-hero.png) | [1024x1024](deepseek/deepseek-hero.png) | [64x64](deepseek/deepseek-hero-64x64.png) | [files](deepseek/) |
 | Qwen | Alibaba Qwen coder capybara | ![Qwen capybara pixel sprite](qwen/qwen-hero.png) | [1024x1024](qwen/qwen-hero.png) | [64x64](qwen/qwen-hero-64x64.png) | [files](qwen/) |
 | MiniMax | MiniMax Space Bunny | ![MiniMax Space Bunny pixel sprite](minimax/minimax-hero.png) | [1024x1024](minimax/minimax-hero.png) | [64x64](minimax/minimax-hero-64x64.png) | [files](minimax/) |
+| Gemini | Google Gemini twin stars | ![Gemini twin four-point star pixel sprite](gemini/gemini-hero.png) | [1024x1024](gemini/gemini-hero.png) | [64x64](gemini/gemini-hero-64x64.png) | [files](gemini/) |
 | Nano Banana | Google Gemini image models | ![Nano Banana pixel sprite](nanobanana/nanobanana-hero.png) | [1024x1024](nanobanana/nanobanana-hero.png) | [64x64](nanobanana/nanobanana-hero-64x64.png) | [files](nanobanana/) |
 | Kimi (ball) | Moonshot Kimi in racing helmet | ![Helmeted Kimi ball pixel sprite](kimi/kimi-ball-hero.png) | [1024x1024](kimi/kimi-ball-hero.png) | [64x64](kimi/kimi-ball-hero-64x64.png) | [files](kimi/) |
 | Kimi (F1 car) | Kimi ball in Mercedes F1 car | ![Kimi driving Mercedes F1 car pixel sprite](kimi/kimi-hero.png) | [1024x1024](kimi/kimi-hero.png) | [64x64](kimi/kimi-hero-64x64.png) | [files](kimi/) |
 | Luna | OpenAI GPT Luna tier | ![Luna moon pixel sprite](luna/luna-hero.png) | [1024x1024](luna/luna-hero.png) | [64x64](luna/luna-hero-64x64.png) | [files](luna/) |
 | Terra | OpenAI GPT Terra tier | ![Terra Earth pixel sprite](terra/terra-hero.png) | [1024x1024](terra/terra-hero.png) | [64x64](terra/terra-hero-64x64.png) | [files](terra/) |
 | Sol | OpenAI GPT Sol tier | ![Sol sun pixel sprite](sol/sol-hero.png) | [1024x1024](sol/sol-hero.png) | [64x64](sol/sol-hero-64x64.png) | [files](sol/) |
+| Hydrogen | Google Gemini Hydrogen tier | ![Hydrogen single-ring atomic pixel sprite](hydrogen/hydrogen-hero.png) | [1024x1024](hydrogen/hydrogen-hero.png) | [64x64](hydrogen/hydrogen-hero-64x64.png) | [files](hydrogen/) |
+| Carbon | Google Gemini Carbon tier | ![Carbon two-ring atomic pixel sprite](carbon/carbon-hero.png) | [1024x1024](carbon/carbon-hero.png) | [64x64](carbon/carbon-hero-64x64.png) | [files](carbon/) |
+| Neon | Google Gemini Neon tier | ![Neon three-ring atomic pixel sprite](neon/neon-hero.png) | [1024x1024](neon/neon-hero.png) | [64x64](neon/neon-hero-64x64.png) | [files](neon/) |
+
+## Atomic electron layouts
+
+The three Gemini element sprites show each element's outermost active subshell (`1s¹`, tetrahedral `2s² 2p²`, and three-orbital `2p⁶`) on the visible rings, omitting the spherical inner `s`-shells the way Lewis and valence diagrams do so the sprites stay clean in 3D and at `64x64`.
+
+| Element | Electron config | Orbits | Shown on rings (outer subshell) | Omitted inner `s`-shells | Total electrons |
+| --- | --- | --- | --- | --- | --- |
+| Hydrogen | `1s¹` | 1 tilted ring | 1 (`1s¹`) | 0 | 1 |
+| Carbon | `1s² 2s² 2p²` | 2 crossed diagonal rings | 4 (`2s² 2p²` valence corners) | 2 (`1s²`) | 6 |
+| Neon | `1s² 2s² 2p⁶` | 3 symmetrical rings (`2p_x`, `2p_y`, `2p_z`) | 6 (`2p⁶`, 2 per orbital ring) | 4 (`1s² 2s²`) | 10 |
 
 ## Friend animations
 
