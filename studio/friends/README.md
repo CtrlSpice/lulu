@@ -38,3 +38,17 @@ The three Gemini element sprites show each element's outermost active subshell (
 | Animation | Preview | Transparent GIF | Night & Day preview | Storyboard | Frames |
 | --- | --- | --- | --- | --- | --- |
 | Lulu & Clawd telescope lift (`96x64`, `1 fps`) | ![Four-pose loop of Lulu hoisting Clawd to the telescope](clawd/telescope/lulu-clawd-telescope.gif) | [384x256 GIF](clawd/telescope/lulu-clawd-telescope.gif) | [Night & Day GIF](clawd/telescope/lulu-clawd-telescope-preview.gif) | [Pose sheet](clawd/telescope/lulu-clawd-telescope-sheet.png) | [files](clawd/telescope/frames/) |
+
+## Qwen capybara stills
+
+Five standalone transparent pixel stills of Qwen living its best unbothered capybara life (`16x` upscaled and native `64x64` / `96x64` PNGs).
+
+![Overview of all five Qwen capybara stills on Madoromi Night and Day](qwen/stills/qwen-stills-sheet.png)
+
+| Still | Preview | Hero (`16x`) | Native | Folder |
+| --- | --- | --- | --- | --- |
+| Hydrated | ![Qwen capybara sipping iced water](qwen/stills/qwen-hydrated.png) | [1024x1024](qwen/stills/qwen-hydrated.png) | [64x64](qwen/stills/qwen-hydrated-64x64.png) | [files](qwen/stills/) |
+| Moisturized (yuzu bath) | ![Qwen capybara soaking in a yuzu hot spring tub](qwen/stills/qwen-yuzu-bath.png) | [1024x1024](qwen/stills/qwen-yuzu-bath.png) | [64x64](qwen/stills/qwen-yuzu-bath-64x64.png) | [files](qwen/stills/) |
+| In its lane | ![Qwen capybara sitting serenely in its own lane](qwen/stills/qwen-in-lane.png) | [1024x1024](qwen/stills/qwen-in-lane.png) | [64x64](qwen/stills/qwen-in-lane-64x64.png) | [files](qwen/stills/) |
+| Flourishing | ![Qwen capybara with flower crown and butterfly](qwen/stills/qwen-flourishing.png) | [1024x1024](qwen/stills/qwen-flourishing.png) | [64x64](qwen/stills/qwen-flourishing-64x64.png) | [files](qwen/stills/) |
+| Pelican meme | ![Unbothered Qwen capybara eating grass while a pelican tries to eat it](qwen/stills/qwen-pelican.png) | [1536x1024](qwen/stills/qwen-pelican.png) | [96x64](qwen/stills/qwen-pelican-96x64.png) | [files](qwen/stills/) |
