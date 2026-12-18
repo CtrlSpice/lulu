@@ -1,8 +1,8 @@
 # Lulu AI model friends
 
-Thirteen standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Madoromi style (`16x` transparent `1024x1024` heroes and native `64x64` transparent PNGs), plus Kimi in his Mercedes F1 car.
+Fourteen standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Madoromi style (`16x` transparent `1024x1024` heroes and native `64x64` transparent PNGs), plus Kimi in his Mercedes F1 car.
 
-![Overview of all thirteen standalone AI model friend sprites on Madoromi Night and Day](lulu-friends-overview.png)
+![Overview of all fourteen standalone AI model friend sprites on Madoromi Night and Day](lulu-friends-overview.png)
 
 ## Quick download gallery
 
@@ -20,16 +20,18 @@ Thirteen standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Mad
 | Terra | OpenAI GPT Terra tier | ![Terra Earth pixel sprite](terra/terra-hero.png) | [1024x1024](terra/terra-hero.png) | [64x64](terra/terra-hero-64x64.png) | [files](terra/) |
 | Sol | OpenAI GPT Sol tier | ![Sol sun pixel sprite](sol/sol-hero.png) | [1024x1024](sol/sol-hero.png) | [64x64](sol/sol-hero-64x64.png) | [files](sol/) |
 | Hydrogen | Google Gemini Hydrogen tier | ![Hydrogen single-ring atomic pixel sprite](hydrogen/hydrogen-hero.png) | [1024x1024](hydrogen/hydrogen-hero.png) | [64x64](hydrogen/hydrogen-hero-64x64.png) | [files](hydrogen/) |
+| Helium | Google Gemini Helium tier | ![Helium party-balloon atomic pixel sprite](helium/helium-hero.png) | [1024x1024](helium/helium-hero.png) | [64x64](helium/helium-hero-64x64.png) | [files](helium/) |
 | Carbon | Google Gemini Carbon tier | ![Carbon two-ring atomic pixel sprite](carbon/carbon-hero.png) | [1024x1024](carbon/carbon-hero.png) | [64x64](carbon/carbon-hero-64x64.png) | [files](carbon/) |
 | Neon | Google Gemini Neon tier | ![Neon three-ring atomic pixel sprite](neon/neon-hero.png) | [1024x1024](neon/neon-hero.png) | [64x64](neon/neon-hero-64x64.png) | [files](neon/) |
 
 ## Atomic electron layouts
 
-The three Gemini element sprites show each element's outermost active subshell (`1s¹`, tetrahedral `2s² 2p²`, and three-orbital `2p⁶`) on the visible rings, omitting the spherical inner `s`-shells the way Lewis and valence diagrams do so the sprites stay clean in 3D and at `64x64`.
+The four Gemini element sprites show each element's outermost active subshell (`1s¹`, `1s²`, tetrahedral `2s² 2p²`, and three-orbital `2p⁶`) on the visible rings, omitting the spherical inner `s`-shells the way Lewis and valence diagrams do so the sprites stay clean in 3D and at `64x64`.
 
 | Element | Electron config | Orbits | Shown on rings (outer subshell) | Omitted inner `s`-shells | Total electrons |
 | --- | --- | --- | --- | --- | --- |
 | Hydrogen | `1s¹` | 1 tilted ring | 1 (`1s¹`) | 0 | 1 |
+| Helium | `1s²` | 1 tilted ring | 2 (`1s²` opposite poles) | 0 | 2 |
 | Carbon | `1s² 2s² 2p²` | 2 crossed diagonal rings | 4 (`2s² 2p²` valence corners) | 2 (`1s²`) | 6 |
 | Neon | `1s² 2s² 2p⁶` | 3 symmetrical rings (`2p_x`, `2p_y`, `2p_z`) | 6 (`2p⁶`, 2 per orbital ring) | 4 (`1s² 2s²`) | 10 |
 
