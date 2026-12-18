@@ -40,6 +40,7 @@ The four Gemini element sprites show each element's outermost active subshell (`
 | Animation | Preview | Transparent GIF | Night & Day preview | Storyboard | Frames |
 | --- | --- | --- | --- | --- | --- |
 | Lulu & Clawd telescope lift (`96x64`, `1 fps`) | ![Four-pose loop of Lulu hoisting Clawd to the telescope](clawd/telescope/lulu-clawd-telescope.gif) | [384x256 GIF](clawd/telescope/lulu-clawd-telescope.gif) | [Night & Day GIF](clawd/telescope/lulu-clawd-telescope-preview.gif) | [Pose sheet](clawd/telescope/lulu-clawd-telescope-sheet.png) | [files](clawd/telescope/frames/) |
+| Lulu & Helium o11y lift-off (`128x128`, `1.25 fps`) | ![Four-pose loop of Lulu corralling miniature Helium balloons to float upward](helium/liftoff/lulu-helium-liftoff.gif) | [512x512 GIF](helium/liftoff/lulu-helium-liftoff.gif) | [Night & Day GIF](helium/liftoff/lulu-helium-liftoff-preview.gif) | [Pose sheet](helium/liftoff/lulu-helium-liftoff-sheet.png) | [files](helium/liftoff/frames/) |
 
 ## Qwen capybara stills
 
