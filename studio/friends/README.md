@@ -1,8 +1,8 @@
 # Lulu AI model friends
 
-Fourteen standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Madoromi style (`16x` transparent `1024x1024` heroes and native `64x64` transparent PNGs), plus Kimi in his Mercedes F1 car.
+Fifteen standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Madoromi style (`16x` transparent `1024x1024` heroes and native `64x64` transparent PNGs), plus Kimi in his Mercedes F1 car.
 
-![Overview of all fourteen standalone AI model friend sprites on Madoromi Night and Day](lulu-friends-overview.png)
+![Overview of all fifteen standalone friend sprites on Madoromi Night and Day](lulu-friends-overview.png)
 
 ## Quick download gallery
 
@@ -11,6 +11,7 @@ Fourteen standalone `64x64` pixel-art friend sprites rendered in Lulu's warm Mad
 | Clawd | Anthropic Claude Code | ![Clawd pixel sprite](clawd/clawd-hero.png) | [1024x1024](clawd/clawd-hero.png) | [64x64](clawd/clawd-hero-64x64.png) | [files](clawd/) |
 | DeepSeek | DeepSeek official blue whale | ![DeepSeek whale pixel sprite](deepseek/deepseek-hero.png) | [1024x1024](deepseek/deepseek-hero.png) | [64x64](deepseek/deepseek-hero-64x64.png) | [files](deepseek/) |
 | Qwen | Alibaba Qwen coder capybara | ![Qwen capybara pixel sprite](qwen/qwen-hero.png) | [1024x1024](qwen/qwen-hero.png) | [64x64](qwen/qwen-hero-64x64.png) | [files](qwen/) |
+| Wilbur | DuckDB mascot duck | ![Wilbur DuckDB duck pixel sprite](wilbur/wilbur-hero.png) | [1024x1024](wilbur/wilbur-hero.png) | [64x64](wilbur/wilbur-hero-64x64.png) | [files](wilbur/) |
 | MiniMax | MiniMax Space Bunny | ![MiniMax Space Bunny pixel sprite](minimax/minimax-hero.png) | [1024x1024](minimax/minimax-hero.png) | [64x64](minimax/minimax-hero-64x64.png) | [files](minimax/) |
 | Gemini | Google Gemini twin stars | ![Gemini twin four-point star pixel sprite](gemini/gemini-hero.png) | [1024x1024](gemini/gemini-hero.png) | [64x64](gemini/gemini-hero-64x64.png) | [files](gemini/) |
 | Nano Banana | Google Gemini image models | ![Nano Banana pixel sprite](nanobanana/nanobanana-hero.png) | [1024x1024](nanobanana/nanobanana-hero.png) | [64x64](nanobanana/nanobanana-hero-64x64.png) | [files](nanobanana/) |
