@@ -1,0 +1,18 @@
+{
+  "name": "madoromi-lulu-grid",
+  "description": "Core 11-colour letter-grid ink palette for Lulu, grounded in references/48px/three-views-ink-shades.png.",
+  "max_colors": 11,
+  "colors": [
+    { "name": "outline-plum", "hex": "#7e3a5c" },
+    { "name": "shadow-mauve", "hex": "#af6887" },
+    { "name": "gill-berry", "hex": "#b5457c" },
+    { "name": "body-shadow", "hex": "#c98a96" },
+    { "name": "gill-rose", "hex": "#cf5080" },
+    { "name": "body-mid", "hex": "#e1afb3" },
+    { "name": "gill-coral", "hex": "#eb6f92" },
+    { "name": "body-base", "hex": "#f2cfcb" },
+    { "name": "gill-pink", "hex": "#f380a5" },
+    { "name": "body-highlight", "hex": "#f6e1dc" },
+    { "name": "eye-cream", "hex": "#faf4ed" }
+  ]
+}

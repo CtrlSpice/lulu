@@ -18,7 +18,7 @@ Canonical pixel-art model sheets, animations, and reference assets for Lulu the 
 | --- | --- | --- | --- |
 | ![Six-frame waving chequered flag loop](flags/f1/checkered/lulu-checkered.gif) | ![Six-frame waving Non-Binary Pride flag loop](flags/nonbinary/lulu-nonbinary.gif) | ![Six-frame waving Progress Pride flag loop](flags/progress/lulu-progress.gif) | ![Six-frame waving Rainbow Pride flag loop](flags/rainbow/lulu-rainbow.gif) |
 
-Browse and download all ten Pride flags in the [waving flags gallery](flags/README.md), all ten race signals in the [F1 flags gallery](flags/f1/README.md), and all thirteen AI model companions in the [friends gallery](studio/friends/README.md).
+Browse and download all ten Pride flags in the [waving flags gallery](flags/README.md), all ten race signals in the [F1 flags gallery](flags/f1/README.md), and all fifteen AI model companions in the [friends gallery](studio/friends/README.md).
 
 ## Studio layout
 
@@ -30,11 +30,11 @@ Browse and download all ten Pride flags in the [waving flags gallery](flags/READ
   - `reactions/`: four-frame reaction and secondary motion loops for skeptical head-cock, puppy play-bow tail wag, startled alert jump-settle, and joyful happy bounce.
 - `flags/`: self-serve folders for ten Pride waving flags (`nonbinary`, `rainbow`, `progress`, `trans`, `lesbian`, `bisexual`, `pansexual`, `asexual`, `aromantic`, and `intersex`) in [flags/README.md](flags/README.md), plus ten F1 flags in [flags/f1/README.md](flags/f1/README.md).
 - `studio/otel-desktop-viewer/`: canonical `64x64` and `1024x1024` (`16x` nearest-neighbour) telescope-peering Lulu sprites and `1.5 fps` loop saved for `otel-desktop-viewer`.
-- `studio/friends/`: `64x64` and `1024x1024` hero sprites for thirteen AI model friends (`clawd`, `deepseek`, `qwen`, `minimax`, `gemini`, `nanobanana`, `kimi/kimi-ball-hero.png` plus Kimi in his Mercedes F1 car at `kimi/kimi-hero.png`, `luna`, `terra`, `sol`, `hydrogen`, `carbon`, and `neon`), plus friend stills (`qwen/stills/`) and animations (`clawd/telescope/`), documented in [studio/friends/README.md](studio/friends/README.md).
+- `studio/friends/`: `64x64` and `1024x1024` hero sprites for fifteen AI model friends (`clawd`, `deepseek`, `qwen`, `wilbur`, `minimax`, `gemini`, `nanobanana`, `kimi/kimi-ball-hero.png` plus Kimi in his Mercedes F1 car at `kimi/kimi-hero.png`, `luna`, `terra`, `sol`, `hydrogen`, `helium`, `carbon`, and `neon`), plus pelican companion sprites (`pelican/`), friend stills (`qwen/stills/`), and animations (`clawd/telescope/`, `helium/liftoff/`), documented in [studio/friends/README.md](studio/friends/README.md).
 - `studio/costumes/`: themed costume variants for Lulu, starting with 2016 champion Nico Rosberg in [studio/costumes/nico-rosberg/README.md](studio/costumes/nico-rosberg/README.md).
 - `studio/experiments/`: early four-legged concept and Spider-Verse style exploration.
 - `references/`: earlier `32px/`, `48px/`, and `motion/` reference grids.
-- `tools/`: PNG and GIF renderers (`render.mjs` and `gif.mjs`) for letter-grid sprites.
+- `tools/`: pure Go `lulu` CLI (`check`, `snap`, `check-freeze`, `export`, `render-grid`), checked-in palettes (`tools/palettes/`), and asset manifest (`tools/manifest.json`); run `make check` to execute all validation checks.
 
 ## Archive
 
