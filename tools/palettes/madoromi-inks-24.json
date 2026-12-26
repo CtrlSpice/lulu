@@ -1,0 +1,29 @@
+{
+  "name": "madoromi-inks-24",
+  "description": "Active 22-colour ink palette for Nico Rosberg costume sprites, grounded in studio/costumes/nico-rosberg/lulu-nico-{swoop,shades}-64x64.png.",
+  "max_colors": 24,
+  "colors": [
+    { "name": "outline-plum", "hex": "#7e385b" },
+    { "name": "gill-deep", "hex": "#d7446e" },
+    { "name": "gill-crimson", "hex": "#b95b83" },
+    { "name": "gill-rose", "hex": "#ea5d84" },
+    { "name": "body-shadow", "hex": "#d2809a" },
+    { "name": "body-mid", "hex": "#e6a1ac" },
+    { "name": "body-blush", "hex": "#f6cccb" },
+    { "name": "body-highlight", "hex": "#ffe8e5" },
+    { "name": "suit-charcoal", "hex": "#201f21" },
+    { "name": "suit-dark-slate", "hex": "#323336" },
+    { "name": "suit-mid-slate", "hex": "#47474b" },
+    { "name": "suit-cool-grey", "hex": "#8d91a4" },
+    { "name": "suit-silver", "hex": "#d0d1d5" },
+    { "name": "suit-white", "hex": "#f2f1f3" },
+    { "name": "hair-dark-gold", "hex": "#a28238" },
+    { "name": "hair-mid-gold", "hex": "#bea544" },
+    { "name": "hair-warm-gold", "hex": "#edb667" },
+    { "name": "hair-pale-blonde", "hex": "#e2d380" },
+    { "name": "accent-deep-teal", "hex": "#225759" },
+    { "name": "accent-mid-teal", "hex": "#136c68" },
+    { "name": "accent-bright-teal", "hex": "#08a393" },
+    { "name": "accent-neon-yellow", "hex": "#dde200" }
+  ]
+}

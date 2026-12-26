@@ -1,0 +1,9 @@
+{
+  "name": "madoromi-surfaces",
+  "description": "Madoromi Night and Day background surface colours used for preview cards and sheets.",
+  "max_colors": 2,
+  "colors": [
+    { "name": "night", "hex": "#1f1d2e" },
+    { "name": "day", "hex": "#faf4ed" }
+  ]
+}

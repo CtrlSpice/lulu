@@ -1,0 +1,373 @@
+{
+  "palettes_dir": "tools/palettes",
+  "excluded_paths": [
+    {
+      "pattern": "reference.png",
+      "reason": "Original commissioned painting (non-pixel raster artwork with anti-aliased alpha)."
+    },
+    {
+      "pattern": "studio/hero/**",
+      "reason": "High-resolution painterly concept artwork (non-pixel raster with soft alpha)."
+    },
+    {
+      "pattern": "studio/experiments/**",
+      "reason": "Historical style explorations outside canonical sprite pipelines."
+    },
+    {
+      "pattern": "references/**",
+      "reason": "Historical 32px, 48px, and motion reference archives."
+    }
+  ],
+  "rules": [
+    {
+      "pattern": "studio/costumes/nico-rosberg/fireball/lulu-nico-fireball-sheet.png",
+      "role": "sheet",
+      "width": 1164,
+      "height": 94,
+      "palettes": ["madoromi-fireball-32"]
+    },
+    {
+      "pattern": "studio/costumes/nico-rosberg/fireball/lulu-nico-fireball-transparent.gif",
+      "role": "animated_gif",
+      "width": 388,
+      "height": 376,
+      "scale": 4,
+      "transparent": true,
+      "require_loop": true,
+      "palettes": ["madoromi-fireball-32"]
+    },
+    {
+      "pattern": "studio/costumes/nico-rosberg/fireball/lulu-nico-fireball-night.gif",
+      "role": "animated_gif",
+      "width": 420,
+      "height": 408,
+      "scale": 4,
+      "transparent": false,
+      "require_loop": true,
+      "palettes": ["madoromi-fireball-32", "madoromi-surfaces"]
+    },
+    {
+      "pattern": "studio/costumes/nico-rosberg/fireball/lulu-nico-fireball-day.gif",
+      "role": "animated_gif",
+      "width": 420,
+      "height": 408,
+      "scale": 4,
+      "transparent": false,
+      "require_loop": true,
+      "palettes": ["madoromi-fireball-32", "madoromi-surfaces"]
+    },
+    {
+      "pattern": "studio/costumes/nico-rosberg/fireball/lulu-nico-fireball.gif",
+      "role": "animated_gif",
+      "width": 630,
+      "height": 314,
+      "scale": 1,
+      "transparent": false,
+      "require_loop": true,
+      "palettes": ["madoromi-fireball-32", "madoromi-surfaces"]
+    },
+    {
+      "pattern": "studio/costumes/nico-rosberg/lulu-nico-preview.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "studio/costumes/nico-rosberg/*-64x64.png",
+      "role": "native",
+      "width": 64,
+      "height": 64,
+      "require_scaled_pair": true,
+      "pair_native_suffix": "-64x64",
+      "palettes": ["madoromi-inks-24"]
+    },
+    {
+      "pattern": "studio/costumes/nico-rosberg/*.png",
+      "role": "scaled",
+      "width": 1024,
+      "height": 1024,
+      "scale": 16,
+      "pair_native_suffix": "-64x64",
+      "palettes": ["madoromi-inks-24"]
+    },
+    {
+      "pattern": "studio/otel-desktop-viewer/*-64.png",
+      "role": "native",
+      "width": 64,
+      "height": 64,
+      "require_scaled_pair": true,
+      "pair_native_suffix": "-64"
+    },
+    {
+      "pattern": "studio/otel-desktop-viewer/*.png",
+      "role": "scaled",
+      "width": 1024,
+      "height": 1024,
+      "scale": 16,
+      "pair_native_suffix": "-64"
+    },
+    {
+      "pattern": "studio/otel-desktop-viewer/lulu-telescope-loop.gif",
+      "role": "animated_gif",
+      "width": 256,
+      "height": 256,
+      "scale": 4,
+      "transparent": true,
+      "require_loop": true
+    },
+    {
+      "pattern": "studio/otel-desktop-viewer/lulu-telescope-preview.gif",
+      "role": "animated_gif",
+      "width": 240,
+      "height": 552,
+      "scale": 1,
+      "transparent": false,
+      "require_loop": true
+    },
+    {
+      "pattern": "studio/quad/**/*-sheet.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "studio/quad/lulu-master-showcase.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "studio/quad/sit-front-uwu-compare.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "studio/quad/**/*.png",
+      "role": "scaled",
+      "width": 1024,
+      "height": 1024,
+      "scale": 16
+    },
+    {
+      "pattern": "studio/quad/**/*.gif",
+      "role": "animated_gif",
+      "scale": 1,
+      "transparent": false,
+      "require_loop": true
+    },
+    {
+      "pattern": "studio/friends/lulu-friends-overview.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "studio/friends/**/*-sheet.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "studio/friends/clawd/telescope/frames/*-96x64.png",
+      "role": "native",
+      "width": 96,
+      "height": 64,
+      "require_scaled_pair": true,
+      "pair_native_suffix": "-96x64"
+    },
+    {
+      "pattern": "studio/friends/clawd/telescope/frames/*.png",
+      "role": "scaled",
+      "width": 1536,
+      "height": 1024,
+      "scale": 16,
+      "pair_native_suffix": "-96x64"
+    },
+    {
+      "pattern": "studio/friends/clawd/telescope/lulu-clawd-telescope.gif",
+      "role": "animated_gif",
+      "width": 384,
+      "height": 256,
+      "scale": 4,
+      "transparent": true,
+      "require_loop": true
+    },
+    {
+      "pattern": "studio/friends/clawd/telescope/lulu-clawd-telescope-preview.gif",
+      "role": "animated_gif",
+      "width": 784,
+      "height": 256,
+      "scale": 4,
+      "transparent": false,
+      "require_loop": true
+    },
+    {
+      "pattern": "studio/friends/helium/liftoff/frames/*-160x160.png",
+      "role": "native",
+      "width": 160,
+      "height": 160,
+      "require_scaled_pair": true,
+      "pair_native_suffix": "-160x160"
+    },
+    {
+      "pattern": "studio/friends/helium/liftoff/frames/*.png",
+      "role": "scaled",
+      "width": 960,
+      "height": 960,
+      "scale": 6,
+      "pair_native_suffix": "-160x160"
+    },
+    {
+      "pattern": "studio/friends/helium/liftoff/lulu-helium-liftoff.gif",
+      "role": "animated_gif",
+      "width": 640,
+      "height": 640,
+      "scale": 4,
+      "transparent": true,
+      "require_loop": true
+    },
+    {
+      "pattern": "studio/friends/helium/liftoff/lulu-helium-liftoff-*.gif",
+      "role": "animated_gif",
+      "scale": 4,
+      "transparent": false,
+      "require_loop": true
+    },
+    {
+      "pattern": "studio/friends/qwen/stills/qwen-pelican-96x64.png",
+      "role": "native",
+      "width": 96,
+      "height": 64,
+      "require_scaled_pair": true,
+      "pair_native_suffix": "-96x64"
+    },
+    {
+      "pattern": "studio/friends/qwen/stills/qwen-pelican.png",
+      "role": "scaled",
+      "width": 1536,
+      "height": 1024,
+      "scale": 16,
+      "pair_native_suffix": "-96x64"
+    },
+    {
+      "pattern": "studio/friends/**/*-64x64.png",
+      "role": "native",
+      "width": 64,
+      "height": 64,
+      "require_scaled_pair": true,
+      "pair_native_suffix": "-64x64"
+    },
+    {
+      "pattern": "studio/friends/**/*.png",
+      "role": "scaled",
+      "width": 1024,
+      "height": 1024,
+      "scale": 16,
+      "pair_native_suffix": "-64x64"
+    },
+    {
+      "pattern": "flags/lulu-flags-overview.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "flags/f1/lulu-f1-flags-overview.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "flags/**/sheet.png",
+      "role": "sheet"
+    },
+    {
+      "pattern": "flags/**/*-80x64.png",
+      "role": "native",
+      "width": 80,
+      "height": 64,
+      "require_scaled_pair": true,
+      "pair_native_suffix": "-80x64"
+    },
+    {
+      "pattern": "flags/**/frames/frame-*.png",
+      "role": "scaled",
+      "width": 1280,
+      "height": 1024,
+      "scale": 16
+    },
+    {
+      "pattern": "flags/**/*.png",
+      "role": "scaled",
+      "width": 1280,
+      "height": 1024,
+      "scale": 16,
+      "pair_native_suffix": "-80x64"
+    },
+    {
+      "pattern": "flags/**/preview.gif",
+      "role": "animated_gif",
+      "width": 288,
+      "height": 552,
+      "scale": 1,
+      "transparent": false,
+      "require_loop": true
+    },
+    {
+      "pattern": "flags/**/*.gif",
+      "role": "animated_gif",
+      "width": 320,
+      "height": 256,
+      "scale": 4,
+      "transparent": true,
+      "require_loop": true
+    }
+  ],
+  "exemptions": [],
+  "markdown_galleries": [
+    {
+      "label": "pride-flags-gallery",
+      "markdown": "flags/README.md",
+      "dir": "flags",
+      "count_exclude_dirs": ["f1"],
+      "link_exclude_dirs": ["f1"],
+      "require_all_subdirs_linked": true,
+      "count_patterns": [
+        "(?i)\\ball\\s+([a-z]+|\\d+)\\s+four-legged\\b"
+      ]
+    },
+    {
+      "label": "f1-flags-gallery",
+      "markdown": "flags/f1/README.md",
+      "dir": "flags/f1",
+      "require_all_subdirs_linked": true,
+      "count_patterns": [
+        "(?i)\\ball\\s+([a-z]+|\\d+)\\s+F1\\s+flags\\b"
+      ]
+    },
+    {
+      "label": "friends-gallery",
+      "markdown": "studio/friends/README.md",
+      "dir": "studio/friends",
+      "count_exclude_dirs": ["pelican"],
+      "require_all_subdirs_linked": true,
+      "count_patterns": [
+        "(?i)\\b([a-z]+|\\d+)[ \\t]+standalone[ \\t]+(?:pixel-art[ \\t]+)?friend[ \\t]+sprites\\b"
+      ]
+    },
+    {
+      "label": "root-pride-flags-count",
+      "markdown": "README.md",
+      "dir": "flags",
+      "count_exclude_dirs": ["f1"],
+      "count_patterns": [
+        "(?i)\\ball\\s+([a-z]+|\\d+)\\s+Pride\\s+flags\\b",
+        "(?i)\\bfor\\s+([a-z]+|\\d+)\\s+Pride\\s+waving\\s+flags\\b"
+      ]
+    },
+    {
+      "label": "root-f1-flags-count",
+      "markdown": "README.md",
+      "dir": "flags/f1",
+      "count_patterns": [
+        "(?i)\\ball\\s+([a-z]+|\\d+)\\s+race\\s+signals\\b",
+        "(?i)\\bplus\\s+([a-z]+|\\d+)\\s+F1\\s+flags\\b"
+      ]
+    },
+    {
+      "label": "root-friends-count",
+      "markdown": "README.md",
+      "dir": "studio/friends",
+      "count_exclude_dirs": ["pelican"],
+      "count_patterns": [
+        "(?i)\\ball\\s+([a-z]+|\\d+)\\s+AI\\s+model\\s+companions\\b",
+        "(?i)\\bfor\\s+([a-z]+|\\d+)\\s+AI\\s+model\\s+friends\\b"
+      ]
+    }
+  ]
+}
