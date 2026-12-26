@@ -36,6 +36,10 @@ Browse and download all ten Pride flags in the [waving flags gallery](flags/READ
 - `references/`: earlier `32px/`, `48px/`, and `motion/` reference grids.
 - `tools/`: pure Go `lulu` CLI (`check`, `snap`, `check-freeze`, `export`, `render-grid`), checked-in palettes (`tools/palettes/`), and asset manifest (`tools/manifest.json`); run `make check` to execute all validation checks.
 
+## Contribute
+
+Bug reports and ideas are welcome in GitHub issues, though I am not taking outside pull requests.
+
 ## Archive
 
 All earlier experiments, checkpoints, and scratch scripts are preserved on the `pre-cleanup-archive` git tag.
