@@ -42,6 +42,9 @@ func main() {
 	}
 
 	if err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return
+		}
 		fmt.Fprintf(os.Stderr, "lulu: %s\n", err)
 		os.Exit(1)
 	}
