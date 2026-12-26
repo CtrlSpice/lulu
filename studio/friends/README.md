@@ -56,3 +56,12 @@ Five standalone transparent pixel stills of Qwen living its best unbothered capy
 | In its lane | ![Qwen capybara sitting serenely in its own lane](qwen/stills/qwen-in-lane.png) | [1024x1024](qwen/stills/qwen-in-lane.png) | [64x64](qwen/stills/qwen-in-lane-64x64.png) | [files](qwen/stills/) |
 | Flourishing | ![Qwen capybara with flower crown and butterfly](qwen/stills/qwen-flourishing.png) | [1024x1024](qwen/stills/qwen-flourishing.png) | [64x64](qwen/stills/qwen-flourishing-64x64.png) | [files](qwen/stills/) |
 | Pelican meme | ![Unbothered Qwen capybara eating grass while a pelican tries to eat it](qwen/stills/qwen-pelican.png) | [1536x1024](qwen/stills/qwen-pelican.png) | [96x64](qwen/stills/qwen-pelican-96x64.png) | [files](qwen/stills/) |
+
+## Pelican companion sprites
+
+Standalone `64x64` pelican companion sprites (`16x` upscaled and native `64x64` transparent PNGs) with a four-frame chomping cycle (`pelican-chomp-0` through `pelican-chomp-3`) and a two-frame bicycle cycle (`pelican-bike-0` and `pelican-bike-1`).
+
+| Sprite | Preview | Hero (`16x`) | Native (`64x64`) | Folder |
+| --- | --- | --- | --- | --- |
+| Pelican chomp | ![Pelican chomping sprite](pelican/pelican-chomp.png) | [1024x1024](pelican/pelican-chomp.png) | [64x64](pelican/pelican-chomp-64x64.png) | [files](pelican/) |
+| Pelican bike | ![Pelican riding a bicycle sprite](pelican/pelican-bike-0.png) | [1024x1024](pelican/pelican-bike-0.png) | [64x64](pelican/pelican-bike-0-64x64.png) | [files](pelican/) |
