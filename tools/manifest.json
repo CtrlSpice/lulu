@@ -20,13 +20,13 @@
   ],
   "rules": [
     {
-      "pattern": "studio/banners/winter-lab/winter-lab-master-1344x756.png",
+      "pattern": "studio/banners/winter-lab/winter-lab-scene-1344x756.png",
       "role": "sheet",
       "width": 1344,
       "height": 756
     },
     {
-      "pattern": "studio/banners/winter-lab/winter-lab-master-1344x756.gif",
+      "pattern": "studio/banners/winter-lab/winter-lab-scene-1344x756.gif",
       "role": "animated_gif",
       "width": 1344,
       "height": 756,
