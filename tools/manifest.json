@@ -26,6 +26,15 @@
       "height": 756
     },
     {
+      "pattern": "studio/banners/winter-lab/winter-lab-master-1344x756.gif",
+      "role": "animated_gif",
+      "width": 1344,
+      "height": 756,
+      "scale": 1,
+      "transparent": false,
+      "require_loop": true
+    },
+    {
       "pattern": "studio/banners/winter-lab/winter-lab-linkedin-1584x396.png",
       "role": "sheet",
       "width": 1584,
@@ -42,6 +51,15 @@
       "role": "sheet",
       "width": 1344,
       "height": 448
+    },
+    {
+      "pattern": "studio/banners/winter-lab/winter-lab-github-readme-1344x448.gif",
+      "role": "animated_gif",
+      "width": 1344,
+      "height": 448,
+      "scale": 1,
+      "transparent": false,
+      "require_loop": true
     },
     {
       "pattern": "studio/banners/winter-lab/winter-lab-github-opengraph-1280x640.png",
