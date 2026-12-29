@@ -32,6 +32,7 @@ Browse and download all ten Pride flags in the [waving flags gallery](flags/READ
 - `studio/otel-desktop-viewer/`: canonical `64x64` and `1024x1024` (`16x` nearest-neighbour) telescope-peering Lulu sprites and `1.5 fps` loop saved for `otel-desktop-viewer`.
 - `studio/friends/`: `64x64` and `1024x1024` hero sprites for fifteen AI model friends (`clawd`, `deepseek`, `qwen`, `wilbur`, `minimax`, `gemini`, `nanobanana`, `kimi/kimi-ball-hero.png` plus Kimi in his Mercedes F1 car at `kimi/kimi-hero.png`, `luna`, `terra`, `sol`, `hydrogen`, `helium`, `carbon`, and `neon`), plus pelican companion sprites (`pelican/`), friend stills (`qwen/stills/`), and animations (`clawd/telescope/`, `helium/liftoff/`), documented in [studio/friends/README.md](studio/friends/README.md).
 - `studio/costumes/`: themed costume variants for Lulu, starting with 2016 champion Nico Rosberg in [studio/costumes/nico-rosberg/README.md](studio/costumes/nico-rosberg/README.md).
+- `studio/banners/`: multi-platform pixel-art profile and social banner scenes featuring Lulu and friends, starting with the snowy winter computer lab in [studio/banners/winter-lab/README.md](studio/banners/winter-lab/README.md).
 - `studio/experiments/`: early four-legged concept and Spider-Verse style exploration.
 - `references/`: earlier `32px/`, `48px/`, and `motion/` reference grids.
 - `tools/`: pure Go `lulu` CLI (`check`, `snap`, `check-freeze`, `export`, `render-grid`), checked-in palettes (`tools/palettes/`), and asset manifest (`tools/manifest.json`); run `make check` to execute all validation checks.

@@ -20,6 +20,36 @@
   ],
   "rules": [
     {
+      "pattern": "studio/banners/winter-lab/winter-lab-master-1344x756.png",
+      "role": "sheet",
+      "width": 1344,
+      "height": 756
+    },
+    {
+      "pattern": "studio/banners/winter-lab/winter-lab-linkedin-1584x396.png",
+      "role": "sheet",
+      "width": 1584,
+      "height": 396
+    },
+    {
+      "pattern": "studio/banners/winter-lab/winter-lab-bluesky-twitter-1500x500.png",
+      "role": "sheet",
+      "width": 1500,
+      "height": 500
+    },
+    {
+      "pattern": "studio/banners/winter-lab/winter-lab-github-readme-1344x448.png",
+      "role": "sheet",
+      "width": 1344,
+      "height": 448
+    },
+    {
+      "pattern": "studio/banners/winter-lab/winter-lab-github-opengraph-1280x640.png",
+      "role": "sheet",
+      "width": 1280,
+      "height": 640
+    },
+    {
       "pattern": "studio/costumes/nico-rosberg/fireball/lulu-nico-fireball-sheet.png",
       "role": "sheet",
       "width": 1164,
