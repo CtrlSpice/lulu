@@ -68,6 +68,12 @@
       "height": 640
     },
     {
+      "pattern": "studio/banners/winter-lab/winter-lab-mug-steam-sheet.png",
+      "role": "sheet",
+      "width": 96,
+      "height": 64
+    },
+    {
       "pattern": "studio/costumes/nico-rosberg/fireball/lulu-nico-fireball-sheet.png",
       "role": "sheet",
       "width": 1164,
