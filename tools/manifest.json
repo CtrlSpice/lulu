@@ -74,6 +74,36 @@
       "height": 64
     },
     {
+      "pattern": "studio/banners/winter-lab/winter-lab-day-scene-1344x756.png",
+      "role": "sheet",
+      "width": 1344,
+      "height": 756
+    },
+    {
+      "pattern": "studio/banners/winter-lab/winter-lab-day-scene-1344x756.gif",
+      "role": "animated_gif",
+      "width": 1344,
+      "height": 756,
+      "scale": 1,
+      "transparent": false,
+      "require_loop": true
+    },
+    {
+      "pattern": "studio/banners/winter-lab/winter-lab-day-github-readme-1344x448.png",
+      "role": "sheet",
+      "width": 1344,
+      "height": 448
+    },
+    {
+      "pattern": "studio/banners/winter-lab/winter-lab-day-github-readme-1344x448.gif",
+      "role": "animated_gif",
+      "width": 1344,
+      "height": 448,
+      "scale": 1,
+      "transparent": false,
+      "require_loop": true
+    },
+    {
       "pattern": "studio/costumes/nico-rosberg/fireball/lulu-nico-fireball-sheet.png",
       "role": "sheet",
       "width": 1164,
